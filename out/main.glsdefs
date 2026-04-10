@@ -1,0 +1,28 @@
+\glsdefs@newdocentry{vulnerabilita}%
+{%
+name={Vulnerabilità},%
+sort={Vulnerabilità},%
+type={main},%
+first={Vulnerabilità},%
+firstplural={Vulnerabilitàs},%
+text={Vulnerabilità},%
+plural={Vulnerabilitàs},%
+description={Una debolezza in un sistema informatico che può essere sfruttata da un attaccante},%
+descriptionplural={Una debolezza in un sistema informatico che può essere sfruttata da un attaccante},%
+symbol={\relax },%
+symbolplural={\relax },%
+user1={},%
+user2={},%
+user3={},%
+user4={},%
+user5={},%
+user6={},%
+long={},%
+longplural={},%
+short={},%
+shortplural={},%
+counter={page},%
+parent={},%
+%
+}%
+

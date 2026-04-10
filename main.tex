@@ -1,0 +1,109 @@
+\documentclass[12pt,a4paper,oneside,openany]{report}
+
+% --- PACCHETTI FONDAMENTALI ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{graphicx}
+\graphicspath{{img/}}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{csquotes}                           % per le citazioni
+\usepackage{enumitem}
+\usepackage[
+    a4paper,
+    top=2cm,bottom=2cm,
+    outer=2cm,inner=3cm,
+    includeheadfoot
+]{geometry}
+\usepackage[a-1a]{pdfx}
+\usepackage{subcaption}
+%\usepackage{fontspec}
+%\setmainfont{Times New Roman}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{float}
+\usepackage{glossaries}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage{hyperref}  % Per link nell'indice
+
+\makenoidxglossaries
+
+% \newglossaryentry{Groovy}{
+%     name={Groovy},
+%     description={}
+% }
+
+% \newglossaryentry{Bash}{
+%     name={Bash},
+%     description={}
+% }
+
+% \newglossaryentry{UNIX}{
+%     name={UNIX},
+%     description={}
+% }
+
+% \newglossaryentry{IT}{
+%     name={IT},
+%     description={}
+% }
+
+% \newglossaryentry{Blue/Green}{
+%     name={Blue/Green},
+%     description={}
+% }
+
+
+\sloppy
+
+\title{Strutture dati per la conservazione di coordinate spaziali}
+\author{Favretto Mattia}
+\date{22 luglio 2026}
+\newcommand{\supervisor}{Prof. Pietracaprina Andrea}
+% \newcommand{\assistantsupervisor}{Cognome Nome}
+
+\begin{document}
+    \pagenumbering{Roman}
+    \pagestyle{empty}
+% --- 1. FRONTESPIZIO (Copertina) ---
+    \input{frontespizio}
+
+    \pagestyle{plain}
+% --- 2. Abstract ---
+    \chapter*{Abstract}
+    Questo elaborato si pone come obiettivo quello di presentare alcune strutture dati utilizzate per la conservazione di coordinate spaziali, evidenziando le loro caratteristiche, i loro punti di forza e di debolezza, con l'obiettivo di fornire un punto di riferimento per chiunque si trovi nella condizione di dover scegliere fra una di queste strutture per la sua particolare applicazione. In particolare verranno viste nel dettaglio e confrontate fra di loro le strutture dati Kd-Tree, Range Tree, Quad-Tree e R-Tree.
+
+% --- 3. INDICI ---
+    \begingroup
+        \hypersetup{linkcolor=black}
+            \tableofcontents % Indice generale
+    \endgroup
+    
+    \clearpage
+    
+    \pagenumbering{arabic}
+
+% --- 4. CAPITOLI ---
+    \include{capitoli/1_introduzione}
+    \include{capitoli/2_kd_tree}
+    \include{capitoli/3_range_tree}
+    \include{capitoli/4_quadtree}
+    \include{capitoli/5_r_tree}
+    \include{capitoli/6_conclusione}
+
+    \printnoidxglossaries
+    \clearpage
+
+    % \begingroup
+    %     \hypersetup{linkcolor=black}
+    %         \listoffigures % Elenco delle figure
+    %         \clearpage
+    %         \lstlistoflistings % Elenco dei frammenti di codice
+    %         \clearpage
+    % \endgroup
+
+
+% --- 5. BIBLIOGRAFIA (Opzionale per ora) ---
+
+\end{document}

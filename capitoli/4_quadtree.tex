@@ -1,0 +1,159 @@
+\chapter{Quadtree}
+    Un quadtree è un albero in cui ogni nodo interno ha quattro figli, lo spazio viene quindi diviso in quattro quadranti che si chiamano: NE,NW,SE,SW.
+    A ciascun nodo $v$ dell'albero è associato un set di punti $P_v$ e un quadrato $\sigma:=[x_{\sigma}:x_{\sigma}'] \times [y_{\sigma}:y_{\sigma}']$, il quale può essere salvato all'interno di ogni nodo oppure può essere salvato solamente nella radice e poi calcolato a mano a mano che percorriamo l'albero.  
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_1}
+    \end{figure} 
+    \textbf{Complessita:}
+    \begin{itemize}
+    \item Spazio $\rightarrow$ $O(n)$
+    \item Tempo di costruzione $\rightarrow$ $O((d+1)n)$
+    \item Tempo di query neighbor $\rightarrow$ $O(d+1)$ 
+    \end{itemize}
+    Nella seguente immagine è possibile vedere un nodo interno $v$ nel quale sono evidenziate le componenti principali. In particolare parliamo di \textit{angoli} per indicare i vertici del quadrato $\sigma_v$, di \textit{lati del quadrato} per indicare le linee che uniscono due angoli consecutivi del quadrato e di \textit{bordi} per indicare le suddivisioni presenti sul lato di un quadrato, infatti un lato può contenere uno o più bordi, possiamo inoltre dire che due quadrati sono vicini se condividono un bordo.
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_2}
+    \end{figure}
+
+    La costruzione di un quadtree avviene ricorsivamente dividendo lo spazio in quattro quadranti fino a quando ogni quadrante contiene al massimo un punto, con questo metodo di costruzione il quadtree potrebbe non essere bilanciato, non è infatti garantito che una divisione del quadrato $\sigma$ in quattro figli comporti anche una divisione dei punti esattamente in quattro insiemi, potrebbe infatti accadere che tutti i punti cadano in un solo quadrante. 
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_3}
+    \end{figure}
+    Dato quindi un quadrato $\sigma$ e un insieme di punti $P$ si formano ricorsivamente quattro figli come segue. I valori $x_{mid}$ e $y_{mid}$ sono definiti come $x_{mid} = \frac{x_{\sigma}+x_{\sigma}'}{2}$ e $y_{mid} = \frac{y_{\sigma}+y_{\sigma}'}{2}$, dove $x_{\sigma}$ e $y_{\sigma}$ sono le coordinate dell'angolo in basso a sinistra di $\sigma$ e $x_{\sigma}'$ e $y_{\sigma}'$ sono le coordinate dell'angolo in alto a destra di $\sigma$.
+    \begin{equation}
+    \begin{aligned}
+        P_{NE} &= \{p \in P \mid p_x > x_{split} \text{ e } p_y > y_{split}\} \\
+        P_{NW} &= \{p \in P \mid p_x \leq x_{split} \text{ e } p_y > y_{split}\} \\
+        P_{SE} &= \{p \in P \mid p_x > x_{split} \text{ e } p_y \leq y_{split}\} \\
+        P_{SW} &= \{p \in P \mid p_x \leq x_{split} \text{ e } p_y \leq y_{split}\}
+    \end{aligned}
+    \end{equation} 
+    Coerentemente con la scelta delle quattro regioni indicate sopra si può notare come la linea di split verticale $x_{mid}$ appartiene ai quadranti di sinistra e la linea di split  orizzontale $y_{mid}$ appartiene ai quadranti inferiori. 
+    E' importante notare che il quadrato contenuto nella radice può essere fornito come parametro di input oppure viene calcolato come il quadrato minimo che possa contenere i punti di $P$, dato $n$ il numero di punti di $P$ questo avviene in tempo lineare $O(n)$ calcolando le coordinate estreme di $x$ e $y$. 
+    
+
+
+La profondità di un quadtree non può essere espressa in termini di numero di nodi, ma può essere espressa come distanza tra i punti e dimensione del quadrato iniziale.
+Definiamo quindi:
+\begin{itemize}
+\item $s$ come la dimensione del lato del quadrato iniziale, quello relativo alla radice del quadtree
+\item $c$ come la distanza minima tra due punti di $P$
+\end{itemize}
+La profondità di un quadtree è al massimo $(log(\frac{s}{c}))+\frac{3}{2}$.
+\textbf{Dimostrazione:}
+\begin{enumerate}
+    \item La lunghezza del lato di un nodo a profondità $i$ è $\frac{s}{2^i}$
+    \item La distanza massima tra due punti in un nodo a profondità $i$ è la diagonale del quadrato associato a quel nodo, che è $\frac{\sqrt{2}s}{2^i}$, in quanto la diagonale di un quadrato è data da $l \cdot \sqrt{2}$, con $l$ la lunghezza del lato del quadrato. 
+    \item Un nodo interno ha almeno due punti al suo interno (sennò sarebbe una foglia), vale quindi  ${\sqrt{2}s}{2^i} \ge c$, quindi che la distanza di questi due punti sia minore o uguale alla diagonale del quadrato che li contiene
+    \item Segue che esplicitando $i$ otteniamo $i \le \log{\frac{s \sqrt{2}}{c}} = \log(\frac{s}{c}) + \frac{1}{2}$ 
+    \item La profondità di un quadtree è $1$ + la massima profondità di un nodo interno, quindi $d \le \log(\frac{s}{c}) + \frac{1}{2} + 1 = \log(\frac{s}{c}) + \frac{3}{2}$. 
+\end{enumerate}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_4}
+\end{figure}
+
+\section{Costruzione quadtree}
+Un quadtree con profondità $d$ che contiene $n$ punti, ha $O((d+1)n)$ nodi e può essere costruito in tempo $O((d+1)n)$.
+\textbf{Dimostrazione:}
+Ogni nodo interno in un quadtree ha quattro figli, quindi il numero totale di foglie è $1+3v$ dove $v$ è il numero di nodo interno, questo segue dal fatto che quando creo un nodo interno perdo una foglia e ne guadagno quattro, che sono i figli di quel nodo interno.
+Ogni nodo interno ha uno o più punti interni al suo quadrato, notiamo inoltre che i quadrati alla stessa profondità sono disgiunti e coprono completamente il nostro spazio di interesse. Il numero totale di nodi interni a una profondità data è al massimo $n$. 
+Il tempo richiesto per distribuire i punti nei quadrati è lineare nel numero di punti di cui il quadrato è composto $O(n_v)$.
+\textit{Abbiamo quindi $O(n)$ per livello in quanto il numero di punti per ogni livello dell'albero abbiamo stabilito essere esattamente $n$, sommando su tutti i livelli otteniamo un costo totale di $O((d+1)n)$.}
+
+
+\section{Neighbor finding}
+Un tipo di cerca che può essere effettuata su un quadtree in maniera efficiente è la ricerca dei vicini, ovvero la ricerca di nodi che sono vicini dato un nodo $v$ e una direzione (N,S,E,W), il risultato sarà un nodo $v'$ tale che $\sigma(v')$ sia vicino a $\sigma(v)$ nella direzione desiderata.
+    
+\textit{Spesso ci viene data una foglia e il risultato desiderato è una foglia.}
+L'algoritmo che descriveremo in seguito permette di effettuare la ricerca anche dati dei nodi interni $v$, restituendo come risultato un nodo $v'$ tale che $\sigma(v')$ sia vicino a $\sigma(v)$ nella direzione desiderata e tale che $v$ e $v'$ siano alla stessa profondità, se non esiste un nodo vicino a $v$ in quella direzione alla stessa profondità restitiusce il nodo più profondo che ha il quadrato adiacente, se non dovesse essercene nessuno restituisce $NULL$.
+
+Se ad esempio volessimo trovare il vicino in direzione nord di un nodo $v$ abbiamo due casi:
+\begin{itemize}
+\item Il nodo $v$ è il figlio SE/SW, quindi il vicino in direzione nord è il figlio NE/NW del padre di $v$
+\item Il nodo $v$ è il figlio NE/NW, quindi per cercare il vicino in direzione nord dobbiamo risalire fino a trovare un nodo $\mu$ vicino nord del padre di $v$, se questo è una foglia terminiamo, altrimenti dobbiamo trovare il figlio SE/SW di $\mu$.
+\end{itemize}
+\textit{Notiamo che se $v$ è un nodo interno l'algoritmo che viene proposto in seguito trova il vicino in direzione nord di $v$ alla stessa profondità, guardando la foto sotto, se vogliamo il vicino nord del nodo il cui quadrato relativo è quello rosso viene restituito il nodo il cui quadrato relativo è quello blu, in quanto si trovano alla stessa profonditò.}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_5}
+\end{figure}
+
+
+\section{Neighbor finding}
+
+\textit{Input:} un nodo $v$ di un quadtree $J$
+
+\textit{Output:} il nodo $v'$ più profondo ma con profondità massima pari alla profondità di $v$, tale che $\sigma(v')$ sia vicino a $\sigma(v)$ in direzione nord, o null se non esiste un nodo vicino in quella direzione.
+
+\begin{algorithm}[H]
+\caption{NORTHNEIGHBOR}
+\label{algo:northneighbor}
+\If{$v = $ root($J$)}{
+    \Return{null}\;
+}
+\If{$v = SW$-child of parent($v$)}{
+    \Return{$NW$-child of parent($v$)}\;
+}
+\If{$v = SE$-child of parent($v$)}{
+    \Return{$NE$-child of parent($v$)}\;
+}
+$\mu \leftarrow$ NORTHNEIGHBOR(parent($v$), $J$)\;
+\eIf{$\mu = $ null or $\mu$ is a leaf}{
+    \Return{$\mu$}\;
+}{
+    \eIf{$v = NW$-child of parent($v$)}{
+        \Return{$SW$-child of $\mu$}\;
+    }{
+        \Return{$SE$-child of $\mu$}\;
+    }
+}
+\end{algorithm}
+
+L'algoritmo richiede $O(1)$ per ogni chiamata ricorsiva e a ciascuna la profondità del nodo $v$ diminuisce di 1, in totale possiamo trovare il vicino in $O(d+1)$.
+
+\section{Balanciamento quadtree}
+Un quadtree è bilanciato se per ogni nodo $v$ e ogni figlio $v'$ di $v$ vale che $d(v) - d(v') \le 1$. 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_6}
+\end{figure} 
+
+\begin{algorithm}[H]
+\caption{BALANCEQUADTREE}
+\label{algo:balancequadtree}
+\textit{Input:} a quadtree $J$\;
+\textit{Output:} a balanced version of $J$\;
+Insert all the leaves of $J$ into a linear list $L$\;
+\While{$L$ is not empty}{
+    Remove a leaf $\mu$ from $L$\;
+    \If{$\sigma(\mu)$ has to be split}{
+        Make $\mu$ into an internal node with four children (leaves for each quadrant of $\sigma(\mu)$)\;
+        \If{$\mu$ stores a point}{
+            Store the point in the correct new leaf\;
+        }
+        Insert the four new leaves into $L$\;
+        Check if neighbors of $\sigma(\mu)$ need to be split and insert them into $L$\;
+    }
+}
+\Return{$J$}\;
+\end{algorithm}
+Ci sono alcuni punti che devono essere chiariti per capire meglio l'algoritmo di bilanciamento.
+\begin{enumerate}
+    \item Dobbiamo verificare se un quadrato $\sigma(\mu)$ ha bisogno di essere diviso, questo avviene quando $\sigma(\mu)$ è adiacente a un quadrato con lato di dimensione inferiore alla metà della sua dimensione del suo lato, in questo caso è necessario dividere $\sigma(\mu)$ per bilanciare l'albero. Questo può essere fatto utilizzando l'algoritmo NORTHNEIGHBOR, supponendo di voler verificare se esiste un vicino nord di $\sigma(\mu)$ con lato inferiore alla metà del lato di $\sigma(\mu)$, l'algoritmo chiaramente restituisce un nodo a profondità uguale o minore di $\mu$, se quindi il nodo restituito ha dei figli adiacenti a $\sigma(\mu)$, che non sono foglie, allora sicuramente $\sigma(\mu)$ confina con un quadrato con lato di dimensione inferiore alla metà del suo lato.
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth, height=0.25\textwidth]{img/4_7}
+    \end{figure}
+    Nell'immagine sopra è possibile vedere come il quadrato rosso debba essere diviso in quanto adiacente al quadrato blu, il quale ha un figlio (il quadrato verde) che non è una foglia e confina con il quadrato rosso, quindi il quadrato rosso è adiacente ad un quadrato con lato di dimensione inferiore alla metà del suo lato (i figli del quadrato verde).   
+    \item Dobbiamo verificare se $\sigma(\mu)$ ha dei vicini che devono essere divisi, questo avviene quando $\sigma(\mu)$ è adiacente a un quadrato con lato di dimensione superiore al doppio della sua dimensione del suo lato, in questo caso è necessario dividere il quadrato adiacente per bilanciare l'albero. Questo può essere fatto utilizzando l'algoritmo NORTHNEIGHBOR, supponendo di voler verificare se esiste un vicino nord deve essere diviso.
+\end{enumerate}
+
+Il processo di bilanciamento comporta, a meno che l'albero non sia già bilanciato, un aumento del numero di nodi $n$ e un aumento del numero di elementi (facce, spigoli, vertici). 
+
+Dato $J$ un quadtree con $n$ nodi, la sua versione bilanciata ha $O(n)$ nodi e può essere costruita in tempo $O((d+1)n)$. 
+\textbf{Dimostrazione:}
+DA FINIRE

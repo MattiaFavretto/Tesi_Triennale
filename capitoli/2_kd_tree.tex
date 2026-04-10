@@ -1,0 +1,146 @@
+\chapter{Kd-Trees}
+Estendiamo il concetto di \textit{orthogonal range query} ad uno spazio bidimensionale, in questo spazio si cercano punti in un intervallo $[x:x'] \times [y:y']$, si tratta della composizione di due query unidimensioni, una sulle x e una sulle y. Una prima struttura utile per rispondere a questa esigenza è il kd-tree che in uno spazio bidimensionale viene denominato 2-dimensional kd-tree. In esso dividiamo l'insieme di punti $P$ con linee verticali in presenza di nodi con profondità pari e con linee orizzontali in presenza di nodi con profondità dispari, cominciando dalla radice (in cui dividiamo con una linea verticale) e terminando quando arriviamo ad insiemi contenenti un solo valore. Definiamo $P_{left}$ il sottoinsieme di punti  minori o uguali al valore di split e $P_{right}$ il sottoinsieme di punti maggiori del valore di split.
+\\
+In \ref{fig:2_1} possiamo notare come il nostro insieme di punti (che può essere anche visto come un piano), venga diviso prima verticalmente con la linea $l_1$ in due sottoinsiemi, poi ognuno di questi viene diviso orizzontalmente con le linee $l_2$ e $l_3$, e così via fino ad arrivare a sottoinsiemi contenenti un solo punto. Da notare che il fatto che molti punti stiano sulle linee di split è dovuto dal fatto che il valore di split è sempre definito come uno dei punti.  
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth, height=0.5\textwidth]{img/2_1}
+    \caption{Divisione del piano con un kd-tree}
+\end{figure}
+\\
+La costruzione di un kd-tree può quindi avvenire in maniera ricorsiva con la subroutine BUILDKDTREE($P,depth$), alla cui prima chiamata passiamo $P$, l'insieme di tutti i nostri punti, e $0$ che rappresenta la profondità della radice. 
+
+Il valore di split è definito come l'$\lceil n/2 \rceil$-esimo numero più piccolo ed inoltre appartiene al sottoalbero sinistro. Queste scelte garantiscono che l'algoritmo di costruzione termini, in particolare garantiscono che dato un insieme contenente due punti questi siano divisi in 2 insiemi contenenti un solo punto.
+
+
+
+\section{Algoritmo di Costruzione}
+
+\begin{algorithm}[H]
+\caption{BUILDKDTREE}
+\label{algo:buildkdtree}
+\eIf{$P$ contains only one point}{
+    \Return{a leaf storing this point}\;
+}{
+    \eIf{depth is even}{
+        Split $P$ with a vertical line $l$ through the median $x$-coordinate\;
+        $P_{left} \leftarrow$ points to the left of $l$\;
+        $P_{right} \leftarrow$ points to the right of $l$\;
+    }{
+        Split $P$ with a horizontal line $l$ through the median $y$-coordinate\;
+        $P_{left} \leftarrow$ points below $l$\;
+        $P_{right} \leftarrow$ points above $l$\;
+    }
+    $v_{left} \leftarrow$ BUILDKDTREE($P_{left},depth+1$)\;
+    $v_{right} \leftarrow$ BUILDKDTREE($P_{right},depth+1$)\;
+    Create node $v$ storing $l$\;
+    Make $v_{left}$ the left child of $v$ and $v_{right}$ the right child of $v$\;
+    \Return{$v$}\;
+}
+\end{algorithm}
+    \textbf{Complessita:}
+    \begin{itemize}
+    \item Spazio $\rightarrow$ $O(n)$
+    \item Tempo di costruzione $\rightarrow$ $O(n logn)$
+    \item Tempo di query $\rightarrow$ $O(\sqrt{n}+k)$
+    \end{itemize}
+
+\section{Complessità della Costruzione}
+Il passo più costoso è trovare il valore di split, che può essere fatto in tempo lineare. Tuttavia, facendo prima un sorting delle coordinate $x$ e $y$, possiamo usare algoritmi meno complicati che impiegano comunque tempo lineare. 
+Alla subroutine BUILDKDTREE si passano quindi due sequenze ordinate in $x$ e $y$
+
+Il costo a livello temporale è:
+\begin{equation}
+    \begin{cases}
+        O(1) & \text{if } n=1\\
+        O(n) + 2T(\lceil n/2 \rceil) & \text{if } n>1
+    \end{cases}
+\end{equation}
+Il termine $O(n) + 2T(\lceil n/2 \rceil)$ è dovuto al fatto che per costruire un nodo $v$ con $n$ punti associati, dobbiamo trovare il valore di split in tempo $O(n)$, costruire le due liste dei figli sempre in tempo $O(n)$ e ripetere il processo per ognuno dei due figli, i quali contengono $\lceil n/2 \rceil$ punti associati.
+
+
+Calcolando il costo totale esso risulta uguale a $O(n \log n)$, questo perchè ad ogni profondità dell'albero la complessità è $O(n)$ e essendo  $O(\log n)$ il numero di livelli in un albero binario bilanciato ritroviamo la complessità citata precedentemente.
+
+\section{Algoritmo di Ricerca}
+L'utilizzo principale di questa struttura dati è quella di rispondere a delle query bidimensionali, in particolare la ricerca  di punti in un range $[x:x'] \times [y:y']$, in seguito parleremo di questo intervallo come di \textit{rettangolo di query}.
+Possiamo inoltre notare che l'algoritmo di query non suppone mai che la regione di query sia rettangolare, l'algoritmo è quindi robusto anche rispetto ad una generica regione di query $R$, consideriamo una regione rettangolare unicamente per semplicità di esposizione.
+
+Per comprendere l'algoritmo di ricerca in un kd-tree è importante notare che ogni nodo $v$ è associato ad una regione rettangolare del piano (se consideriamo 2-dimensional kd-tree), limitata eventualmente su uno o più lati, questa si indica con $region(v)$. In particolare la radice di $J$ è associata all'intero piano, i figli saranno poi associati a regioni che si ottengono dividendo la regione del nodo padre con una linea verticale o orizzontale a seconda della profondità del nodo.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/2_2}
+\end{figure}
+Notiamo inoltre che un punto è contenuto in un sottoalbero con radice $v$ se e solo se il questo punto appartiene alla $region(v)$. 
+Per effettuare la ricerca dobbiamo esplorare l'intero sottoalbero di un nodo $v$ se e solo se il rettangolo di query interseca $region(v)$, quando invece una regione è completamente contenuta nel rettangolo di query possiamo riportare tutti i punti del suo sottoalbero. Quando poi il nostro algoritmo di ricerca arriva ad una foglia, se il punto in essa contenuto è all'interno del rettangolo di query allora lo riportiamo.
+
+\begin{algorithm}[H]
+\caption{SEARCHKDTREE}
+\label{algo:searchkdtree}
+\eIf{$v$ is a leaf}{
+    Report the point stored at $v$ if it is in $R$\;
+}{
+    \eIf{$region(lc(v))$ is fully contained in $R$}{
+        REPORTSUBTREE(lc($v$))\;
+    }{\eIf{$region(lc(v))$ intersects $R$}{
+        SEARCHKDTREE(lc($v$), $R$)\;
+    }{}
+    }
+    \eIf{$region(rc(v))$ is fully contained in $R$}{
+        REPORTSUBTREE(rc($v$))\;
+    }{\eIf{$region(rc(v))$ intersects $R$}{
+        SEARCHKDTREE(rc($v$), $R$)\;
+    }{}
+    }
+}
+\end{algorithm}
+Possiamo qui di seguito notare l'algoritmo di ricerca utilizzato per la ricerca di punti in un range di query rappresentato in grigio scuro nell'immagine di sinistra. L'algoritmo riporterà completamente il sottoalbero con radice nel nodo con l'asterisco $*$ e verificherà singolarmente i punti $p_3$, $p_6$, $p_{11}$, $p_{12}$ e $p_{13}$ le cui regioni (i nodi interni in grigio) intersecano la nostra regione di query, riportando tra questi solo i punti $p_6$ e $p_{11}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/2_3}
+\end{figure}
+
+L'algoritmo verifica se $region(rc(v))$ oppure $region(lc(v))$ sono completamente contenute nel range di query $R$ o se lo intersecano, per poter fare questo calcolo è necessario calcolare le regioni associate a ciascun nodo. Per fare ciò sono possibile diverse strategie:
+\begin{itemize}
+\item Calcolare $region(v)$ per tutti i nodi $v$ e salvarla.
+\item Mantenere la regione corrente associata ad un nodo $v$ e calcolare $region(lc(v))$ e $region(rc(v))$ intersecando $region(v)$ con $l^{left}$ o $l^{right}$, i due sottopiani in cui lo l'intero spazio viene diviso dalla linea di split $l$, verticale o orizzontale, del nodo $v$. 
+\end{itemize} 
+
+\subsection{Complessità delle Query}
+La ricerca di punti in un rettangolo di query può essere eseguita in tempo $O(\sqrt{n}+k)$.
+
+\textbf{Dimostrazione:} 
+\begin{itemize}
+\item La subroutine REPORTSUBTREE richiede $O(k)$ tempo, con $k$ il numero di punti da riportare. 
+\item Il numero di nodi che intersecano una regione ma non ne sono completamente contenuti può essere calcolato tramite la seguente ricorrenza, dove $Q(n)$ è il numero di regioni in un kd-tree con $n$ punti in cui la radice contiene una una linea verticale, ossia il bordo destro e sinistro del nostro rettangolo di query (il caso di linea orizzontale è analogo):
+\begin{equation}
+    Q(n) = \begin{cases}
+        O(1) & \text{if } n=1\\
+        2 + 2Q(n/4) & \text{if } n>1
+    \end{cases}
+\end{equation}
+Questo si può spiegare immaginando che una linea verticale $l$ contenuta nella radice può intersecare al massimo la regione a destra o a sinistra della radice. La ricorrenza deve però essere fatta sui nipoti della radice in quanto i figli sono divisi da una linea orizzontale e non sarebbe quindi la stessa situazione della radice, da questo deriva il termine $Q(n/4)$, notiamo poi che per la ricorsione andiamo a considerare due dei quattro nipoti della radice, da qui la moltiplicazione per $2$. Inoltre la linea verticale $l$ interseca la radice e uno dei suoi figli per cui abbiamo il termine $2$.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/2_4}
+\end{figure}
+Dall'immagine precedente è possibile vedere come la linea verticale intersechi le due regioni verdi e blu, anche le due regioni rosse vengono intersecate, possiamo quindi effettuare il passo ricorsivo su queste ultime due.   
+\end{itemize}
+
+Questo dà una soluzione di $Q(n) = O(\sqrt{n})$ regioni intersecate. 
+DA CAPIRE COME CI SIAMO ARRIVATI
+Nella pratica, il costo è spesso $O(\log n)$ in quanto l'analisi fatta precedentemente è pessimistica.
+CAPIRE COME MAI 
+
+\section{Kd-Trees in Dimensioni Superiori}
+
+Se siamo in dimensioni $d \geq 2$, dividiamo i punti con un piano percondicolare alla dimensione $n$ con $1 \le n \le d$ a mano a mano che aumentiamo la profondità del nostro albero, quindi nella radice partizioniamo secondo la prima coordinata, nei figli della radice sulla seconda coordinata e continuiamo finchè non arriviamo alla profondità $d$ nella quale partizioniamo di nuovo per la prima coordinata. La ricorsione si fermerà quando ci sarà solamente un punto rimasto, che sarà salvato come foglia.
+
+\textbf{Complessità:}
+\begin{itemize}
+    \item Spazio: $O(n)$
+    \item Tempo di costruzione: $O(n \log n)$
+    \item Tempo di query: $O(n^{1-1/d}+k)$
+\end{itemize}
+
+CAPIRE COME MAI IL TEMPO DI QUERY È QUELLO CITATO

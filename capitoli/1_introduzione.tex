@@ -1,0 +1,126 @@
+\chapter{Introduzione}
+
+\section{Ricerca unidimensionale}
+Le query posso essere interpretate in maniera geometrica trasformando i record in un database in punti in uno spazio d-dimensionale. Cercare valori in un intervallo di d attributi equivale a cercare punti che stanno in un quadrato d-dimensionale con lati paralleli agli assi, questo tipo di query si chiamano \textit{rectangular range query} o \textit{orthogonal range query}. 
+\\
+Le query multidimensionali sono un'estensione delle query unidimensionali, per cui è importante comprendere prima come funzionano queste ultime, in particolare la ricerca di punti unidimensionali in un intervallo. 
+\begin{figure}[htbp]
+    \centering % Centra l'intero blocco nella pagina
+    
+    \begin{subfigure}{0.48\textwidth}
+        \flushleft % Allinea il contenuto di questo box a sinistra
+        \includegraphics[width=0.75\textwidth]{img/1_1}
+        \caption{Query multidimensionale}
+    \end{subfigure}
+\end{figure}
+ 
+Definiamo:
+\begin{itemize}
+\item $P=\{p_1,p_2,...\}$ $\rightarrow$ un insieme di punti in una dimensione
+\item $J$ $\rightarrow$ un albero binario bilanciato nelle cui foglie sono presenti i punti di $P$ e nei nodi interni valori di split per guidare la ricerca. 
+\item $x_v$ $\rightarrow$ il valore di split contenuto nel nodo $v$.
+\item $lc(v)$ $\rightarrow$ figlio di $v$ contenente punti minori o uguali a $x_v$.
+\item $rc(v)$ $\rightarrow$ figlio di $v$ contenente punti strettamente maggiori di $x_v$.
+\end{itemize}
+L'utilizzo di un albero binario bilanciato per la conservazione dei punti è preferibile rispetto ad un array in quanto quest'ultimo non è generalizzabile in dimensioni superiori. 
+
+\subsection{Algoritmo di ricerca}
+
+Per riportare tutti i punti contenuti nel range $[x:x']$, cerchiamo gli estremi $x$ e $x'$, ottenendo come risultato $\mu$ e $\mu'$, le foglie in cui la ricerca di $x$ e $x'$ termina. Riportiamo tutte le foglie comprese in $[\mu:\mu']$ e, se appartenenti all'intervallo, anche $\mu$ e $\mu'$.
+
+\begin{figure}[htbp]
+    \centering % Centra l'intero blocco nella pagina
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=1\textwidth]{img/1_2}
+    \end{subfigure}
+    \caption{Ricerca unidimensionale}
+\end{figure}
+
+La ricerca delle foglie viene effettuata in un sottoalbero con radice in $v_{split}$, dove $v_{split}$ rappresenta il nodo in cui percorso di ricerca di $x$ e $x'$ si divide. Questo nodo viene individuato mediante la subroutine FINDSPLITNODE e poi la ricerca prosegue come segue:
+\begin{enumerate}
+    \item Seguiamo il percorso di ricerca da $v_{split}$ verso $x$: quando il percorso va a sinistra, riportiamo le foglie nel sottoalbero destro
+    \item Seguiamo il percorso di ricerca da $v_{split}$ verso $x'$: quando il percorso va a destra, riportiamo le foglie nel sottoalbero sinistro
+    \item Verifichiamo se $\mu$ e $\mu'$ $\in$ $[x:x']$
+\end{enumerate}
+
+% inserirla nel glossario
+\textbf{Nota:} Per riportare le foglie di un sottoalbero si usa una subroutine REPORTSUBTREE($v$) che richiede tempo $O(k)$, dove $k$ è il numero di foglie riportate, questo in quanto il numero di nodi interni è minore rispetto al numero di foglie. 
+
+\textit{Input:} Un albero $J$ e due valori $x$ e $x'$ con $x \le x'$ 
+\\
+\textit{Output:} Il nodo $v$ in cui il percorso di ricerca di $x$ e $x'$ si divide oppure la foglia in cui entrambi i percorsi terminano
+\\
+\begin{algorithm}[H]
+\caption{FINDSPLITNODE}
+\label{algo:findsplitnode}
+$v \leftarrow$ root($J$)\;
+\While{$v$ is not a leaf and $(x' \le x_v$ or $x > x_v)$}{
+    \If{$x' \le x_v$}{
+        $v \leftarrow$ lc($v$)\;
+    }\Else{
+        $v \leftarrow$ rc($v$)\;
+    }
+}
+\Return{$v$}\;
+\end{algorithm}
+
+
+\textit{Input:} Un albero $J$ e un intervallo $[x:x']$ 
+\\
+\textit{Output:} Tutti i punti contenuti in $J$ che appartengono all'intervallo
+\\
+\begin{algorithm}[H]
+\caption{1DRANGEQUERY}
+\label{algo:1drangequery}
+$v_{split} \leftarrow$ FINDSPLITNODE($J,x,x'$)\;
+\eIf{$v_{split}$ is a leaf}{
+    Check if the point in $v_{split}$ must be reported\;
+}{
+    \textit{(Follow the path to $x$ and report the points in the subtrees right of the path)}\;
+    $v \leftarrow$ lc($v_{split}$)\;
+    \While{$v$ is not a leaf}{
+        \If{$x \le x_v$}{
+            REPORTSUBTREE(rc($v$))\;
+            $v \leftarrow$ lc($v$)\;
+        }\Else{
+            $v \leftarrow$ rc($v$)\;
+        }
+    }
+    Check if the point in $v$ must be reported\;
+    \textit{(Follow the path to $x'$ and report the points in the subtrees left of the path)}\;
+}
+\end{algorithm}
+
+
+\subsection{Correttezza}
+Per dimostrare la correttezza dell'algoritmo, dobbiamo dimostrare due proprietà:
+
+\begin{enumerate}
+    \item Ogni punto $p$ riportato sta nell'intervallo $[x:x']$, questo accade attraverso una chiamata a REPORTSUBTREE o attraverso una verifica diretta.
+    \begin{itemize}
+        \item Se $p$ è contenututo in una foglia in cui il percorso di ricerca verso $x$ o $x'$ termina, allora $p$ è stato verificato direttamente 
+        \item Se $p$ è riportato con una chiamata a REPORTSUBTREE possiamo assumere che questa chiamata sia stata effettuata in un nodo $v$ il quale si trova nel percorso di ricerca verso $x$, per cui REPORTSUBTREE deve essere stata chiamata su $rc(v)$, figlio destro di $v$. 
+        \\
+        Dato che $v$ si trova nel sottoalbero sinistro di $v_{split}$, $p \le x_{v_{split}}$ e quindi $p < x'$.
+        \\ Inoltre il percorso di ricerca verso $x$ in corrispondenza del nodo $v$ è andato a sinistra (abbiamo infatti chiamato REPORTSUBTREE sul $rc$), $x \le p$, per cui $p \ge x$.  
+        
+        Grazie ai due punti precedenti possiamo concludere che $p \in [x;x']$.
+    \end{itemize}
+    \item Ogni punto $p$ che sta nell'intervallo $[x:x']$ viene riportato.
+    \\
+    \textbf{Ipotesi:} Dato $v$ l'antenato più profondo della foglia$\mu$ visitato dall'algoritmo, tale che contenga il punto $p \in [x;x']$
+    \\
+    \textbf{Tesi:} $v = \mu$
+    \\
+    \textbf{Dimostrazione:} Per assurdo assumiamo $v \ne \mu$, per cui non può essere visitato con una chiamata a REPORTSUBTREE (altrimenti tutte le foglie di $v$, inclusa $\mu$, sarebbero visitate), $v$ deve essere stato visitato durante il percorso di ricerca verso $x$, $x'$ o entrambi. 
+    \\ Consideriamo il caso in cui $v$ sia stato visitato nel percorso di ricerca verso $x$, gli altri casi sono analoghi. In questa condizione $\mu$ deve appartenere al sottoalbero sinistro di $v$ e il percorso di ricerca deve andare a destra (se andasse a sinistra visiterebbe $\mu$), allora $p<x$, il che contraddice l'ipotesi. Notiamo che se invece $\mu$ appartenesse al sottoalbero destro di $v$ e il percorso di ricerca procedesse a sinistra di $v$ la foglia $\mu$ sarebbe riportata con REPORTSUBTREE che contradirrebbe comunque la nostra ipotesi. Questo conferma che $v = \mu$. 
+\end{enumerate}
+
+\subsection{Complessità}
+
+Un albero binario bilanciato occupa $O(n)$ spazio e può essere costruito in $O(n \log{n})$ tempo (dominato dal costo di sorting). Le query possono essere risolte in tempo $O(\log n + k)$. Anche la complessità al caso medio può essere utile in scenari in cui non tutti i punti presenti nel nostro albero sono riportati. 
+
+\begin{itemize}
+    \item Caso peggiore $O(n)$: accade quando tutti i punti si trovano nel range di query
+    \item Caso medio $O(\log n + k)$: l'invocazione di REPORTSUBTREE avviene $O(\log n)$ volte, una per livello del percorso di ricerca verso $x$ e $x'$. In ognuno dei nodi il costo è $O(1)$ per verificare in quale direzione deve procedere la ricerca e invocare la subroutine REPORTSUBTREE. Nel complessivo $\sum_{i \ \in \ percorso \  x } O(1 + k_v) = O(\log n + k)$, dove $k_v$ è il numero di punti riportati da REPORTSUBTREE in corrispondenza del nodo $v$.
+\end{itemize}

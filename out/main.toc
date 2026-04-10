@@ -1,0 +1,49 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduzione}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Ricerca unidimensionale}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Algoritmo di ricerca}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Correttezza}{3}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Complessità}{4}{subsection.1.1.3}%
+\contentsline {chapter}{\numberline {2}Kd-Trees}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Algoritmo di Costruzione}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Complessità della Costruzione}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Algoritmo di Ricerca}{8}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Complessità delle Query}{10}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Kd-Trees in Dimensioni Superiori}{11}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Range Tree}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Struttura del Range Tree}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Costruzione del Range Tree Bidimensionale}{13}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Analisi della costo spaziale}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Analisi della Costruzione}{14}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Query Bidimensionali nel Range Tree}{14}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Query Range Tree}{15}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Costo query Range Tree}{15}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Range tree in dimensioni maggiori}{15}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Composite-number space}{17}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Fractional cascading}{17}{section.3.10}%
+\contentsline {section}{\numberline {3.11}Query nei layered range tree}{18}{section.3.11}%
+\contentsline {section}{\numberline {3.12}Confronto tra range tree e kd-tree}{18}{section.3.12}%
+\contentsline {chapter}{\numberline {4}Quadtree}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Costruzione quadtree}{21}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Neighbor finding}{22}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Neighbor finding}{23}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Balanciamento quadtree}{23}{section.4.4}%
+\contentsline {chapter}{\numberline {5}R-tree e R*-tree}{26}{chapter.5}%
+\contentsline {section}{\numberline {5.1}R-Tree}{26}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Ricerca negli R-Tree}{28}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Inserimento negli R-Tree}{28}{subsection.5.1.2}%
+\contentsline {subsubsection}{Calcolo dell'area minima durante lo split}{28}{section*.22}%
+\contentsline {subsection}{\numberline {5.1.3}Rimozione di un elemento in un R-Tree}{29}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Update in un R-Tree}{29}{subsection.5.1.4}%
+\contentsline {subsection}{\numberline {5.1.5}Ulteriori precisazioni}{29}{subsection.5.1.5}%
+\contentsline {section}{\numberline {5.2}R*-tree}{30}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Critiche agli R-Tree}{30}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Migliorie apportate all'inserimento negli R*-Tree}{31}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Migliorie apportate allo splitting negli R*-Tree}{31}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Reinserimento}{32}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Conclusioni}{33}{subsection.5.2.5}%
+\contentsline {chapter}{\numberline {6}Conclusione}{34}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Raggiungimento obiettivi}{34}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Competenze acquisite}{34}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Valutazione personale}{34}{section.6.3}%

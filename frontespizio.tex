@@ -1,0 +1,44 @@
+\begin{titlepage}
+
+    \newgeometry{hmargin=2.5cm,vmargin=2cm}
+        \begin{figure}
+            \centering
+            \begin{subfigure}[b]{0.4\textwidth}
+                \includegraphics[width=\textwidth]{img/logo_unipd}
+            \end{subfigure}
+            \hfill
+            \begin{subfigure}[b]{0.3\textwidth}
+                \includegraphics[width=\textwidth]{img/logo_dei}
+            \end{subfigure}\label{fig:figure}
+        \end{figure}
+    
+        \vspace*{\stretch{0.5}}
+    
+        \begin{center}
+            \makeatletter % serve per poter usare \@...
+
+            % NOTA: il Times New Roman non supporta il maiuscoletto.
+            \textsc{DIPARTIMENTO DI INGEGNERIA DELL'INFORMAZIONE}\\
+            \vspace*{\stretch{0.1}}
+            \textsc{CORSO DI LAUREA IN INGEGNERIA INFORMATICA}
+    
+            \vspace*{\stretch{0.5}}
+            \large
+            \textbf{\@title}
+    
+            \vspace*{\stretch{1}}
+            \normalsize
+            \begin{tabular*}{\textwidth}{l @{\extracolsep{\fill}} r}
+                \textbf{Relatore} & \textbf{Laureando} \\
+                \supervisor       & \@author           \\
+            \end{tabular*}
+    
+            \vspace*{\stretch{2}}
+            \textsc{ANNO ACCADEMICO 2025-2026} \\
+            \vspace*{\stretch{0.1}}
+            Data di laurea \@date
+        
+            \makeatother % serve dopo \makeatletter
+        \end{center}
+    \restoregeometry
+\end{titlepage}
