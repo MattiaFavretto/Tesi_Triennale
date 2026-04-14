@@ -406,10 +406,10 @@ OUTPUT out/capitoli/3_range_tree.aux
 INPUT ./capitoli/3_range_tree.tex
 INPUT ./capitoli/3_range_tree.tex
 INPUT capitoli/3_range_tree.tex
-INPUT ./img/3_1.png
-INPUT ./img/3_1.png
-INPUT ./img/3_1.png
-INPUT ./img/3_1.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm0700.tfm
 INPUT ./img/3_2.png
 INPUT ./img/3_2.png
 INPUT ./img/3_2.png
@@ -493,6 +493,9 @@ INPUT out/capitoli/6_conclusione.aux
 INPUT out/capitoli/6_conclusione.aux
 INPUT out/main.out
 INPUT out/main.out
+INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk
+INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk
+INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0800.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk
@@ -504,9 +507,11 @@ INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.6
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/eccc1200.600pk
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb

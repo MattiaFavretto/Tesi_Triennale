@@ -14,10 +14,8 @@ In \ref{fig:2_1} si può notare come l'insieme di punti (che può essere anche v
 \section{Costruzione}
 La costruzione di un kd-tree può avvenire in maniera ricorsiva con la subroutine BUILDKDTREE, alla cui prima chiamata viene passato $P$, l'insieme di tutti i punti, e $0$ che rappresenta la profondità della radice. 
 
-\\
-\textit{Input:} Un set di punti $P$ e la profondità corrente $depth$
-\\
-\textit{Output:} La radice di un kd-tree che contiene i punti di $P$
+\noindent\textit{Input:} Un set di punti $P$ e la profondità corrente $depth$
+\noindent\textit{Output:} La radice di un kd-tree che contiene i punti di $P$
 \\
 \begin{algorithm}[H]
 \caption{BUILDKDTREE}
@@ -76,14 +74,13 @@ In \ref{fig:2_3} è mostrato l'utilizzo dell'algoritmo di ricerca per riportare 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\textwidth, height=0.25\textwidth]{img/2_3}
-    \caption{}
-    \ref{fig:2_3}
+    \caption{Algoritmo di ricerca in un kd-tree}
+    \label{fig:2_3}
 \end{figure}
-\\
-\textit{Input:} La radice $v$ di un [sottoalbero di un] kd-tree e un range $R$
-\\
-\textit{Output:} Tutti i punti contenuti nelle foglie del sottoalbero di $v$ appartenenti al range $R$ 
-\\
+
+\noindent\textit{Input:} La radice $v$ di un [sottoalbero di un] kd-tree e un range $R$
+\noindent\textit{Output:} Tutti i punti contenuti nelle foglie del sottoalbero di $v$ appartenenti al range $R$ 
+
 \begin{algorithm}[H]
 \caption{SEARCHKDTREE}
 \label{algo:searchkdtree}
@@ -104,45 +101,29 @@ In \ref{fig:2_3} è mostrato l'utilizzo dell'algoritmo di ricerca per riportare 
     }
 }
 \end{algorithm}
-\\
-L'algoritmo verifica se $region(rc(v))$ oppure $region(lc(v))$ sono completamente contenute nel range di query $R$ o se lo intersecano, è perciò necessario calcolare le regioni associate a ciascun nodo, il che può essere fatto calcolando $region(v)$ per ciascun nodo $v$ e conservando in esso questa informazione, oppure mantenendo solo l'indicazione della regione corrente associata ad un nodo $v$ e calcolando $region(lc(v))$ e $region(rc(v))$ tramite l'intersezione di $region(v)$ con $l^{left}$ o $l^{right}$, che rappresentano i due sottopiani in cui lo spazio viene diviso dalla linea di split $l$, verticale o orizzontale, del nodo $v$. Nell'ipotesi di questa seconda soluzione l'algoritmo sopra rappresentato deve ricevere come parametro di input $region(v)$, che rappresenta la regione associata al nodo $v$, essa infatti non corrisponde all'intero piano se $v$ non è la radice dell'albero. 
 
-%DA FARE
+\noindent L'algoritmo verifica se $region(rc(v))$ oppure $region(lc(v))$ sono completamente contenute nel range di query $R$ o se lo intersecano, è perciò necessario calcolare le regioni associate a ciascun nodo, il che può essere fatto calcolando $region(v)$ per ciascun nodo $v$ e conservando in esso questa informazione, oppure mantenendo solo l'indicazione della regione corrente associata ad un nodo $v$ e calcolando $region(lc(v))$ e $region(rc(v))$ tramite l'intersezione di $region(v)$ con $l^{left}$ o $l^{right}$, che rappresentano i due sottopiani in cui lo spazio viene diviso dalla linea di split $l$, verticale o orizzontale, del nodo $v$. Nell'ipotesi di questa seconda soluzione l'algoritmo sopra rappresentato deve ricevere come parametro di input $region(v)$, che rappresenta la regione associata al nodo $v$, essa infatti non corrisponde all'intero piano se $v$ non è la radice dell'albero. 
+
 \subsection{Complessità delle Query}
-La ricerca di punti in un rettangolo di query può essere eseguita in tempo $O(\sqrt{n}+k)$.
-
-\textbf{Dimostrazione:} 
-\begin{itemize}
-\item La subroutine REPORTSUBTREE richiede $O(k)$ tempo, con $k$ il numero di punti da riportare. 
-\item Il numero di nodi che intersecano una regione ma non ne sono completamente contenuti può essere calcolato tramite la seguente ricorrenza, dove $Q(n)$ è il numero di regioni in un kd-tree con $n$ punti in cui la radice contiene una una linea verticale, ossia il bordo destro e sinistro del nostro rettangolo di query (il caso di linea orizzontale è analogo):
+La subroutine REPORTSUBTREE richiede $O(k)$ tempo, con $k$ il numero di punti da riportare, il numero di nodi che intersecano una regione ma non ne sono completamente contenuti può essere calcolato tramite la seguente ricorrenza, dove $Q(n)$ è il numero di regioni in un kd-tree con $n$ punti in cui la radice contiene una una linea verticale, che rappresentano il bordo destro e sinistro del rettangolo di query (il caso di linea orizzontale è analogo):
 \begin{equation}
     Q(n) = \begin{cases}
         O(1) & \text{if } n=1\\
         2 + 2Q(n/4) & \text{if } n>1
     \end{cases}
 \end{equation}
-Questo si può spiegare immaginando che una linea verticale $l$ contenuta nella radice può intersecare al massimo la regione a destra o a sinistra della radice. La ricorrenza deve però essere fatta sui nipoti della radice in quanto i figli sono divisi da una linea orizzontale e non sarebbe quindi la stessa situazione della radice, da questo deriva il termine $Q(n/4)$, notiamo poi che per la ricorsione andiamo a considerare due dei quattro nipoti della radice, da qui la moltiplicazione per $2$. Inoltre la linea verticale $l$ interseca la radice e uno dei suoi figli per cui abbiamo il termine $2$.
+Questo si può spiegare immaginando che una linea verticale $l$ contenuta nella radice può intersecare al massimo la regione a destra o a sinistra della radice. La ricorrenza deve però essere fatta sui nipoti della radice in quanto i figli sono divisi da una linea orizzontale e non sarebbe quindi la stessa situazione della radice, da questo deriva il termine $Q(n/4)$, da notare che nella ricorsione vengono considerati due dei quattro nipoti della radice, da qui la moltiplicazione per $2$. Inoltre la linea verticale $l$ interseca la radice e uno dei suoi figli per cui abbiamo il termine $2$.
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/2_4}
+    \includegraphics[width=0.6\textwidth, height=0.25\textwidth]{img/2_4}
+    \caption{Regioni intersecate da una linea verticale}
+    \label{fig:2_4}
 \end{figure}
-Dall'immagine precedente è possibile vedere come la linea verticale intersechi le due regioni verdi e blu, anche le due regioni rosse vengono intersecate, possiamo quindi effettuare il passo ricorsivo su queste ultime due.   
-\end{itemize}
 
-Questo dà una soluzione di $Q(n) = O(\sqrt{n})$ regioni intersecate. 
-DA CAPIRE COME CI SIAMO ARRIVATI
-Nella pratica, il costo è spesso $O(\log n)$ in quanto l'analisi fatta precedentemente è pessimistica.
-CAPIRE COME MAI 
+In \ref{fig:2_4} è possibile vedere come la linea verticale intersechi le due regioni verdi e blu e anche le due regioni rosse, è possibile ripetere il passo ricorsivo su queste ultime due.   
+
+\noindent Utilizzando il \textit{master theorem} è possibile calcolare che $Q(n) = O(\sqrt{n})$ per cui la ricerca dei punti in un rettangolo di query può essere eseguita in tempo $O(\sqrt{n}+k)$. Questa analisi è pessimistica in quanto in molte situazioni pratiche il range di query è relativamente piccolo, in particolare se il range di query corrisponde ad un singolo punto il costo è $O(\log n)$ in quanto il numero di regioni intersecate è una per livello.
 
 \section{Kd-Trees in Dimensioni Superiori}
 
-Se siamo in dimensioni $d \geq 2$, dividiamo i punti con un piano percondicolare alla dimensione $n$ con $1 \le n \le d$ a mano a mano che aumentiamo la profondità del nostro albero, quindi nella radice partizioniamo secondo la prima coordinata, nei figli della radice sulla seconda coordinata e continuiamo finchè non arriviamo alla profondità $d$ nella quale partizioniamo di nuovo per la prima coordinata. La ricorsione si fermerà quando ci sarà solamente un punto rimasto, che sarà salvato come foglia.
-
-\textbf{Complessità:}
-\begin{itemize}
-    \item Spazio: $O(n)$
-    \item Tempo di costruzione: $O(n \log n)$
-    \item Tempo di query: $O(n^{1-1/d}+k)$
-\end{itemize}
-
-CAPIRE COME MAI IL TEMPO DI QUERY È QUELLO CITATO
+Se siamo in dimensioni $d \geq 2$, i punti sono divisi da un piano percondicolare alla dimensione $n$ con $1 \le n \le d$ a mano a mano che la profondità dell'albero cresce, quindi nella radice si partiziona secondo la prima coordinata, nei figli della radice sulla base della seconda coordinata, si procede in questo modo fino alla profondità $d$, nella quale si partiziona nuovamente secondo la prima coordinata. La ricorsione si ferme quando rimane un unico punot, che sarà salvato come foglia. Avendo l'albero $n$ foglie lo spazio occupato è $O(n)$ e il tempo di costruzione $O(n \log n)$, mentre il tempo di query è $O(n^{1-1/d}+k)$, questo perché in dimensioni superiori al secondo il numero di regioni intersecate da un iperpiano è $O(n^{1-1/d})$.

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.9)  9 APR 2026 23:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.9)  14 APR 2026 09:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -822,12 +822,12 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<img/logo_unipd.pdf, id=190, 335.2525pt x 153.57375pt>
+<img/logo_unipd.pdf, id=182, 335.2525pt x 153.57375pt>
 File: img/logo_unipd.pdf Graphic file (type pdf)
 <use img/logo_unipd.pdf>
 Package pdftex.def Info: img/logo_unipd.pdf  used on input line 7.
 (pdftex.def)             Requested size: 182.09486pt x 83.41365pt.
-<img/logo_dei.pdf, id=191, 143.5764pt x 85.7604pt>
+<img/logo_dei.pdf, id=183, 143.5764pt x 85.7604pt>
 File: img/logo_dei.pdf Graphic file (type pdf)
 <use img/logo_dei.pdf>
 Package pdftex.def Info: img/logo_dei.pdf  used on input line 11.
@@ -856,7 +856,7 @@ l.80             \tableofcontents
 
  (./capitoli/1_introduzione.tex
 Capitolo 1.
-<img/1_1.png, id=269, 234.8775pt x 245.11575pt>
+<img/1_1.png, id=259, 234.8775pt x 245.11575pt>
 File: img/1_1.png Graphic file (type png)
 <use img/1_1.png>
 Package pdftex.def Info: img/1_1.png  used on input line 12.
@@ -866,7 +866,7 @@ Package pdftex.def Info: img/1_1.png  used on input line 12.
 
 
  <./img/1_1.png>]
-<img/1_2.png, id=284, 449.2785pt x 211.992pt>
+<img/1_2.png, id=274, 449.2785pt x 211.992pt>
 File: img/1_2.png Graphic file (type png)
 <use img/1_2.png>
 Package pdftex.def Info: img/1_2.png  used on input line 34.
@@ -877,18 +877,34 @@ Underfull \hbox (badness 4543) in paragraph at lines 47--48
 al-be-ro si usa una sub-rou-ti-ne
  []
 
-[2 <./img/1_2.png>] [3] [4]) [5]
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--64
+\T1/cmr/m/it/12 Output: \T1/cmr/m/n/12 Il no-do $\OML/cmm/m/it/12 v$ \T1/cmr/m/
+n/12 in cui il per-cor-so di ri-cer-ca di $\OML/cmm/m/it/12 x$ \T1/cmr/m/n/12 e
+ $\OML/cmm/m/it/12 x[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--64
+\T1/cmr/m/n/12 si di-vi-de op-pu-re la fo-glia in cui en-tram-bi i per-cor-si t
+er-mi-na-no
+ []
+
+[2 <./img/1_2.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 68--89
+\T1/cmr/m/it/12 Output: \T1/cmr/m/n/12 Tut-ti i pun-ti con-te-nu-ti in $\OML/cm
+m/m/it/12 J$ \T1/cmr/m/n/12 che ap-par-ten-go-no al-l'in-ter-val-lo
+ []
+
+[3] [4]) [5]
 \openout2 = `capitoli/2_kd_tree.aux'.
 
  (./capitoli/2_kd_tree.tex
 Capitolo 2.
-
-LaTeX Warning: Reference `fig:2_1' on page 6 undefined on input line 4.
-
-<img/2_1.png, id=346, 440.847pt x 211.992pt>
+<img/2_1.png, id=337, 440.847pt x 211.992pt>
 File: img/2_1.png Graphic file (type png)
 <use img/2_1.png>
-Package pdftex.def Info: img/2_1.png  used on input line 7.
+Package pdftex.def Info: img/2_1.png  used on input line 9.
 (pdftex.def)             Requested size: 455.24121pt x 227.62816pt.
 [6
 
@@ -896,54 +912,60 @@ Package pdftex.def Info: img/2_1.png  used on input line 7.
 
 
 ] [7 <./img/2_1.png>]
-<img/2_2.png, id=377, 615.4995pt x 335.45325pt>
+<img/2_2.png, id=369, 615.4995pt x 335.45325pt>
 File: img/2_2.png Graphic file (type png)
 <use img/2_2.png>
-Package pdftex.def Info: img/2_2.png  used on input line 71.
+Package pdftex.def Info: img/2_2.png  used on input line 66.
 (pdftex.def)             Requested size: 113.80927pt x 113.81201pt.
- [8] [9 <./img/2_2.png>]
-<img/2_3.png, id=412, 617.9085pt x 422.7795pt>
+ [8]
+<img/2_3.png, id=377, 617.9085pt x 422.7795pt>
 File: img/2_3.png Graphic file (type png)
 <use img/2_3.png>
-Package pdftex.def Info: img/2_3.png  used on input line 100.
-(pdftex.def)             Requested size: 113.80214pt x 113.81007pt.
-<img/2_4.jpeg, id=413, 1579.9025pt x 848.16875pt>
+Package pdftex.def Info: img/2_3.png  used on input line 76.
+(pdftex.def)             Requested size: 227.61371pt x 113.81007pt.
+ [9 <./img/2_2.png> <./img/2_3.png>] [10]
+<img/2_4.jpeg, id=412, 1579.9025pt x 848.16875pt>
 File: img/2_4.jpeg Graphic file (type jpg)
 <use img/2_4.jpeg>
-Package pdftex.def Info: img/2_4.jpeg  used on input line 125.
-(pdftex.def)             Requested size: 113.81075pt x 113.79897pt.
- [10 <./img/2_3.png>]) [11 <./img/2_4.jpeg>]
+Package pdftex.def Info: img/2_4.jpeg  used on input line 118.
+(pdftex.def)             Requested size: 273.13615pt x 113.79897pt.
+) [11 <./img/2_4.jpeg>] [12]
 \openout2 = `capitoli/3_range_tree.aux'.
 
  (./capitoli/3_range_tree.tex
 Capitolo 3.
-<img/3_1.png, id=426, 314.3745pt x 305.34074pt>
-File: img/3_1.png Graphic file (type png)
-<use img/3_1.png>
-Package pdftex.def Info: img/3_1.png  used on input line 20.
-(pdftex.def)             Requested size: 113.81271pt x 113.80829pt.
-[12
+[13
 
 
 
 
- <./img/3_1.png>] [13] [14]
-<img/3_2.png, id=459, 342.078pt x 406.51875pt>
+] [14]
+Underfull \hbox (badness 1033) in paragraph at lines 55--77
+\T1/cmr/m/it/12 put: \T1/cmr/m/n/12 I pun-ti in $\OML/cmm/m/it/12 P \OMS/cmsy/m
+/n/12 2 \OT1/cmr/m/n/12 [\OML/cmm/m/it/12 x \OT1/cmr/m/n/12 : \OML/cmm/m/it/12 
+x[]\OT1/cmr/m/n/12 ] \OMS/cmsy/m/n/12 ^^B \OT1/cmr/m/n/12 [\OML/cmm/m/it/12 y \
+OT1/cmr/m/n/12 : \OML/cmm/m/it/12 y[]\OT1/cmr/m/n/12 ]$ $\OML/cmm/m/it/12 v[] \
+OMS/cmsy/m/n/12  $ \T1/cmr/m/n/12 FINDSPLITNODE($\OML/cmm/m/it/12 J; x; x[]$\T1
+/cmr/m/n/12 )
+ []
+
+[15]
+<img/3_2.png, id=463, 342.078pt x 406.51875pt>
 File: img/3_2.png Graphic file (type png)
 <use img/3_2.png>
-Package pdftex.def Info: img/3_2.png  used on input line 104.
+Package pdftex.def Info: img/3_2.png  used on input line 86.
 (pdftex.def)             Requested size: 113.80997pt x 113.80586pt.
- [15] [16 <./img/3_2.png>]
+ [16] [17 <./img/3_2.png>]
 <img/3_3.png, id=493, 374.5995pt x 170.43675pt>
 File: img/3_3.png Graphic file (type png)
 <use img/3_3.png>
-Package pdftex.def Info: img/3_3.png  used on input line 140.
+Package pdftex.def Info: img/3_3.png  used on input line 117.
 (pdftex.def)             Requested size: 295.9075pt x 113.81491pt.
- [17 <./img/3_3.png>])
-[18]
+ [18 <./img/3_3.png>]) [19]
 \openout2 = `capitoli/4_quadtree.aux'.
 
- (./capitoli/4_quadtree.tex
+
+(./capitoli/4_quadtree.tex
 Capitolo 4.
 <img/4_1.jpeg, id=504, 1606.0pt x 590.205pt>
 File: img/4_1.jpeg Graphic file (type jpg)
@@ -960,70 +982,70 @@ File: img/4_3.png Graphic file (type png)
 <use img/4_3.png>
 Package pdftex.def Info: img/4_3.png  used on input line 23.
 (pdftex.def)             Requested size: 341.45143pt x 113.80775pt.
-[19
+[20
 
 
 
 
- <./img/4_1.jpeg>] [20 <./img/4_2.png> <./img/4_3.png>]
-<img/4_4.png, id=522, 749.80125pt x 296.307pt>
+ <./img/4_1.jpeg>] [21 <./img/4_2.png> <./img/4_3.png>]
+<img/4_4.png, id=523, 749.80125pt x 296.307pt>
 File: img/4_4.png Graphic file (type png)
 <use img/4_4.png>
 Package pdftex.def Info: img/4_4.png  used on input line 56.
 (pdftex.def)             Requested size: 341.4347pt x 113.80952pt.
- [21 <./img/4_4.png>]
+ [22 <./img/4_4.png>]
 <img/4_5.png, id=535, 341.47575pt x 333.04425pt>
 File: img/4_5.png Graphic file (type png)
 <use img/4_5.png>
 Package pdftex.def Info: img/4_5.png  used on input line 82.
 (pdftex.def)             Requested size: 341.43843pt x 113.80779pt.
-[22 <./img/4_5.png>]
+[23 <./img/4_5.png>]
 <img/4_6.png, id=542, 474.573pt x 308.352pt>
 File: img/4_6.png Graphic file (type png)
 <use img/4_6.png>
 Package pdftex.def Info: img/4_6.png  used on input line 122.
 (pdftex.def)             Requested size: 341.43884pt x 113.81085pt.
- [23]
+ [24]
 <img/4_7.png, id=568, 426.84468pt x 416.30531pt>
 File: img/4_7.png Graphic file (type png)
 <use img/4_7.png>
 Package pdftex.def Info: img/4_7.png  used on input line 149.
 (pdftex.def)             Requested size: 341.45667pt x 113.80779pt.
- [24 <./img/4_6.png>]) [25 <./img/4_7.png>]
+ [25 <./img/4_6.png>]) [26 <./img/4_7.png>]
 \openout2 = `capitoli/5_r_tree.aux'.
 
 
 (./capitoli/5_r_tree.tex
 Capitolo 5.
-[26
+[27
 
 
 
 
 ]
-<img/5_1.png, id=604, 330.033pt x 412.54124pt>
+<img/5_1.png, id=605, 330.033pt x 412.54124pt>
 File: img/5_1.png Graphic file (type png)
 <use img/5_1.png>
 Package pdftex.def Info: img/5_1.png  used on input line 38.
 (pdftex.def)             Requested size: 273.14674pt x 113.81114pt.
- [27 <./img/5_1.png>]
+ [28 <./img/5_1.png>]
 <img/5_2.png, id=617, 549.252pt x 334.24875pt>
 File: img/5_2.png Graphic file (type png)
 <use img/5_2.png>
 Package pdftex.def Info: img/5_2.png  used on input line 57.
 (pdftex.def)             Requested size: 273.1419pt x 113.81137pt.
- [28 <./img/5_2.png>]
+ [29 <./img/5_2.png>]
 Underfull \hbox (badness 1424) in paragraph at lines 75--76
 \T1/cmr/m/n/12 Per ef-fet-tua-re un up-da-te in un R-Tree è ne-ces-sa-rio ef-fe
 t-tua-re una ri-mo-zio-ne e
  []
 
-[29] [30] [31]) [32] [33]
+[30] [31] [32]) [33] [34]
 \openout2 = `capitoli/6_conclusione.aux'.
 
  (./capitoli/6_conclusione.tex
 Capitolo 6.
-) [34
+) [35
 
 
 
@@ -1041,44 +1063,49 @@ n input line 95.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 07380BA8A6C283C30B3A2D8BF3DC1C43;3453.
+(rerunfilecheck)             Checksum: 50381E7E985D4E94B11EDCC8BB6A37FB;3254.
  ) 
 Here is how much of TeX's memory you used:
- 25260 strings out of 476098
- 422395 string characters out of 5793538
+ 25252 strings out of 476098
+ 422282 string characters out of 5793538
  1937975 words of memory out of 5000000
- 46576 multiletter control sequences out of 15000+600000
- 572424 words of font info for 63 fonts, out of 8000000 for 9000
+ 46572 multiletter control sequences out of 15000+600000
+ 574409 words of font info for 67 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  94i,18n,93p,2368b,2380s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0800.60
-0pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.
-600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm109
-5.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1
-200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecb
-x1728.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-cbx2488.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec
-/ecrm1200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
-ec/ecbx1200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappe
-n/ec/ecbx1440.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknap
-pen/ec/eccc1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
-mmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.p
-fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmsy8.pfb>
-Output written on out/main.pdf (38 pages, 1001877 bytes).
+
+pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist
+, replaced by a fixed one
+
+ </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600p
+k> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.60
+0pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.
+600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx080
+0.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1
+200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecr
+m1095.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
+cti1200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec
+/ecbx1728.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecbx2488.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappe
+n/ec/ecrm1200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknap
+pen/ec/ecbx1200.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jkn
+appen/ec/ecbx1440.600pk> </home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/j
+knappen/ec/eccc1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy8.pfb>
+Output written on out/main.pdf (39 pages, 996700 bytes).
 PDF statistics:
- 1160 PDF objects out of 1200 (max. 8388607)
- 290 named destinations out of 1000 (max. 500000)
- 481 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1191 PDF objects out of 1200 (max. 8388607)
+ 284 named destinations out of 1000 (max. 500000)
+ 460 words of extra memory for PDF output out of 10000 (max. 10000000)
 

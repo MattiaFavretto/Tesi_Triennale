@@ -1,13 +1,8 @@
 \chapter{Range Tree}
-
-\section{Struttura del Range Tree}
-
 Un range tree bidimensionale è composto da un albero principale binario bilanciato, costruito sulle coordinate $x$. Ad ogni nodo interno $v$ dell'albero principale associamo un albero secondario $J_{assoc}(v)$ costruito sulle coordinate $y$ dei punti in $P(v)$ (l'insieme dei punti nel sottoalbero radicato in $v$). Ogni nodo dell'albero principale contiene un puntatore alla struttura associata.
-Si utilizza anche la notazione per cui l'albero principale $J$ viene definito $albero \ di \ primo \ livello$ e gli albero secondari $J_{assoc}$ vengono definiti $alberi \ di \ secondo \ livello$.
+Si utilizza anche la notazione per cui l'albero principale $J$ viene definito \textit{albero di primo livello} e gli albero secondari $J_{assoc}$ vengono definiti \textit{alberi di secondo livello}. Viene definito sottoinsieme canonico $P(v)$ l'insieme dei punti che si trovano nelle foglie del sottoalbero con radice in $v$, ad esempio il sottoinsieme canonico della radice è l'intero insieme $P$.
 
-\textbf{Sottoinsieme Canonico:} $P(v)$ denota l'insieme dei punti che stanno nelle foglie del sottoalbero con radice in $v$, quindi ad esempio il sottoinsieme canonico della radice è l'intero insieme $P$.
-
-CAPIRE SE LASCIARLO
+% Decidere se lasciarlo o no in base anche a ciò che diciamo del kd-tree
 \textbf{Complessità della struttura:}
 \begin{itemize}
     \item Spazio: $O(n \log n)$
@@ -15,19 +10,21 @@ CAPIRE SE LASCIARLO
     \item Tempo di query: $O(\log^2 n + k)$
 \end{itemize}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/3_1}
-\end{figure}
+% io cambierei questa immagine
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/3_1}
+% \end{figure}
 
-N.B. I punti dell'insieme $P$ vanno supposti tutti con coordinate $x$ distinte fra di loro e coordiante $y$ distinte fra di loro, si veda la sezione AGGIUNGI per la gestione di punti che hanno stessa $x$ o stessa $y$.
+\noindent Per garantire che la struttura funzioni correttamente due punti dell'insieme $P$ non possono lo dello valore della coordinata $x$ o $y$, si veda la sezione \ref{sec:composite-number-space} per la gestione di insiemi che non sono del tipo specificato in precedenza.
+
 \section{Costruzione del Range Tree Bidimensionale}
 
+\noindent\textit{Input:} Un set di punti $P$ in 2 dimensions
+\noindent\textit{Output:} La radice di un 2D range tree
 \begin{algorithm}[H]
 \caption{BUILD2DRANGETREE}
 \label{algo:build2drangetree}
-\textit{Input:} an set of points $P$ in 2 dimensions\;
-\textit{Output:} the root of a 2D range tree\;
 Construct the associated structure: Build a binary search tree $J_{assoc}$ on the set $P_y$ of $y$-coordinates of the points in $P$\;
 Store at the leaves of $J_{assoc}$ not just the $y$-coordinate but the points themselves\;
 \eIf{$P$ contains only one point}{
@@ -43,33 +40,24 @@ Store at the leaves of $J_{assoc}$ not just the $y$-coordinate but the points th
 }
 \Return{$v$}\;
 \end{algorithm}
-Notiamo che il precedente algoritmo di costruzione salva nelle foglie dell'albero secondario $J_{assoc}$ i punti stessi e non solo le coordinate $y$ dei punti, questo è necessario per poter riportare i punti e non solo le coordinate $y$.
+Il precedente algoritmo salva nelle foglie dell'albero secondario $J_{assoc}$ i punti stessi e non solo le coordinate $y$ dei punti, questo è necessario per poter riportare i punti e non solo le coordinate $y$.
 
-\section{Analisi della costo spaziale}
-\textbf{Dimostrazione:} Notiamo che un punto $p$ è salvato in un albero secondario $J_{assoc}(v)$ se e solo se $p \in P(v)$. Dato che a ogni livello dell'albero principale ogni punto è salvato una sola volta, e l'albero principale ha $O(\log n)$ livelli, otteniamo che ogni punto è salvato in $O(\log n)$ alberi secondari. Lo spazio occupato dall'albero principale è invece $O(n)$, per cui lo spazio totale occupato dal range tree è $O(n \log n)$.
+\subsection{Complessità Spaziale}
+Un punto $p$ viene salvato in un albero secondario $J_{assoc}(v)$ unicamente se $p \in P(v)$. Dato che in ogni livello dell'albero principale ogni punto viene salvato una sola volta, e l'albero principale ha $O(\log n)$ livelli, conseguentemente ogni punto è salvato in $O(\log n)$ alberi secondari. Lo spazio occupato dall'albero principale è invece $O(n)$, per cui lo spazio totale occupato dal range tree è $O(n \log n)$.
 
-\section{Analisi della Costruzione}
-Costruire un range tree bidimensionale con l'algoritmo precedente non produce il costo di costruzione ottimale di $O(n \log n)$, in quanto costruire un albero binario di ricerca su $n$ chiavi non ordinate richiede $O(n \log n)$ tempo. 
-Tuttavia è possibile raggiungere questo costo mantenendo due liste ordinate per $x$ e per $y$, che chiameremo $P_x$ e $P_y$, e costruendo gli alberi secondari in tempo lineare per ogni nodo dell'albero principale in maniera bottom-up. 
-\textit{Metodo bottom-up: avendo una lista già ordinata si prendono a due a due gli elementi della lista per formare il parent di quegli elementi, procedendo dalle foglie fino alla radice. Il costo è $O(n)$.} 
-Il pre-ordinamento iniziale delle liste $P_x$ e $P_y$ costa $O(n \log n)$. Durante la costruzione dell'albero principale, in un qualsiasi nodo $v$ con $n_v$ punti associati, utilizziamo la lista $P_y$ per costruire la struttura associata in tempo $O(n_v)$ tramite l'approccio bottom-up. Successivamente, scorrendo la lista $P_y$ in tempo $O(n_v)$, partizioniamo i punti in due nuove liste $P_{y-left}$ e $P_{y-right}$ in base alla coordinata $x$ rispetto alla mediana. Poiché scorriamo $P_y$ in ordine, anche le due nuove liste manterranno l'ordinamento rispetto a $y$ e potranno essere passate ai figli del nodo $v$.
-L'intero lavoro speso sul nodo $v$ è quindi limitato a $O(n_v)$. Sommando il tempo lineare speso su tutti i nodi di un singolo livello dell'albero principale, otteniamo un costo di $O(n)$ per livello, poiché ogni punto compare esattamente in un solo nodo a una data profondità. Essendo l'albero principale bilanciato, ha profondità $O(\log n)$. Moltiplicando il costo per livello $O(n)$ per il numero di livelli $O(\log n)$, il tempo di costruzione totale è limitato a $O(n \log n)$.
+\subsection{Complessità temporale}
+Costruire un range tree bidimensionale con \ref{algo:build2drangetree} non produce il costo di costruzione ottimale di $O(n \log n)$, in quanto costruire un albero binario di ricerca su $n$ chiavi non ordinate richiede $O(n \log n)$ tempo, essendo il costo di costruzione degli alberi secondari non costante possiamo concludere che questa tecnica non è efficiente. È possibile raggiungere il costo ottimale mantenendo due liste ordinate, una  per $x$ e una per $y$, chiamatate $P_x$ e $P_y$ il quale costo di costruzione è $O(n \log n)$, e costruendo gli alberi secondari in tempo lineare per ogni nodo dell'albero principale in maniera bottom-up \footnote{Avendo una lista già ordinata si prendono a due a due gli elementi della lista per formare il loro parent, procedendo dalle foglie fino alla radice. Il costo di tale tecnica è $O(n)$.}. Durante la costruzione dell'albero principale, in un qualsiasi nodo $v$ con $n_v$ punti associati, si utilizza la lista $P_y$ per costruire la struttura associata in tempo $O(n_v)$ tramite l'approccio bottom-up e successivamente, scorrendo la lista $P_y$ sempre in tempo $O(n_v)$, si partizionano i punti in due nuove liste $P_{y_left}$ e $P_{y_right}$ in base alla loro coordinata $x$. Poiché lo scorrimento di $P_y$ avviene in modo ordinato anche le due nuove liste manterranno l'ordinamento rispetto a $y$ e potranno essere passate ai figli del nodo $v$. Tutti i nodi di un livello ($n$) portano ad un costo per livello di $O(n)$, questo perchè ogni punto compare esattamente in un solo nodo a una data profondità. Essendo l'albero principale bilanciato, ha profondità $O(\log n)$ e moltiplicando il costo per livello per il numero di livelli si ottiene $O(n \log n)$ che rappresenta il costo di costruzione ottimale.
 
 \section{Query Bidimensionali nel Range Tree}
 
-Una query bidimensionale è realizzata combinando due query unidimensionali: una sulla coordinata $x$ e una sulla coordinata $y$. Con una ricerca unidimensionale sull'albero principale selezioniamo $O(\log n)$ sottoinsiemi canonici che assieme contengono i punti le cui coordinate $x$ appartengono a $[x;x']$. Utilizziamo poi gli alberi secondari associati a questi sottoinsiemi canonici per trovare i punti le cui coordinate $y$ appartengono a $[y;y']$.
+Una query bidimensionale è realizzata combinando due query unidimensionali di cui una sulla coordinata $x$ e una sulla coordinata $y$. Con una ricerca unidimensionale sull'albero principale selezioniamo $O(\log n)$ sottoinsiemi canonici che assieme contengono i punti le cui coordinate $x$ appartengono a $[x;x']$. Utilizziamo poi gli alberi secondari associati a questi sottoinsiemi canonici per trovare i punti le cui coordinate $y$ appartengono a $[y;y']$.
 
-
-
-% Query range tree
-\section{Query Range Tree}
-
+\noindent\textit{Input:} Un 2D range tree $J$ e un rettangolo di query $[x:x'] \times [y:y']$
+\noindent\textit{Output:} I punti in $P \in [x:x'] \times [y:y']$
+$v_{split} \leftarrow$ FINDSPLITNODE($J, x, x'$)\;
 \begin{algorithm}[H]
 \caption{2DRANGEQUERY}
 \label{algo:2drangequery}
-\textit{Input:} a 2D range tree $J$ and a query rectangle $[x:x'] \times [y:y']$\;
-\textit{Output:} the points in $P$ that are in $[x:x'] \times [y:y']$\;
-$v_{split} \leftarrow$ FINDSPLITNODE($J, x, x'$)\;
 \eIf{$v_{split}$ is a leaf}{
     Check if the point stored at $v_{split}$ must be reported\;
 }{
@@ -88,66 +76,66 @@ $v_{split} \leftarrow$ FINDSPLITNODE($J, x, x'$)\;
 }
 \end{algorithm}
 
-\section{Costo query Range Tree}
-    \textbf{Complessità:}
-    Il costo di query è $O(log^2 (n) + k)$
-    
-    \textbf{Dimostrazione:}
-    Per trovare i sottoalberi canonici che contengono i punti le cui x stanno in $[x;x']$ impieghiamo $O(log n)$ tempo, per ogni sottoalbero canonico $v$ usiamo l'albero secondario associato a $v$ per trovare i punti le cui y stanno in $[y;y']$ in $O(\log n + k_v)$ tempo, sommando su tutti i sottoalberi canonici ottengo un costo totale di $O(log^2 (n) + k)$.
-    
-    \textbf{Osservazione:} Questo tempo può essere migliorato a $O(log n + k)$ utilizzando una tecnica chiamata fractional cascading. 
+\subsection{Complessità}
+Per trovare i sottoalberi canonici che contengono i punti le cui $x \in [x;x']$ viene richiesto tempo $O(\log n)$, per ogni sottoalbero canonico $v$ tramite l'albero secondario associato a $v$ vengono trovati i punti le cui $y \in [y;y']$ in tempo $O(\log n + k_v)$, sommando questo tempo su tutti i sottoalberi canonici il costo totale risulta pari a $O(log^2 (n) + k)$. Il tempo di query può essere migliorato, riducendolo a $O(log n + k)$, grazie ad una tecnica chiamata \textit{fractional cascading}, si veda sezione \ref{sec:fractional-cascading}. 
 
 \section{Range tree in dimensioni maggiori}
-    Dato un insieme di punti $P$ in uno spazio $d-dimensionale$ possiamo costruire un albero binario di ricerca basandoci sulla prima coordinata, per ognuno dei nodi $v$ associamo una struttura associata $J_{assoc}(v)$, la quale sarà un range tree di dimensione $d-1$, costruiamo ricorsivamente gli altri alberi associati fermandoci quando i punti sono confinati ad una singola coordinata.
-    \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/3_2}
-    \end{figure}
-    Anche l'algortimo di query è molto simile al caso bidimensionale, usiamo l'albero di primo livello per trovare gli $O(\log n)$ nodi i cui sottoinsiemi canonici contengono i punti la cui prima coordinata sta nel range corretto, procediamo nello stesso modo per le coordinate rimanenti, fino a quando non abbiamo raggiunto l'ultimo albero, nel quale cerchiamo i punti che appartengono al range richiesto. 
-    \textbf{Complessità:}
-    \begin{itemize}
-        \item Spazio $\rightarrow$ $O(n log^{d-1} n)$
-        \item Tempo di costruzione $\rightarrow$ $O(n log^{d-1} n)$
-        \item Tempo di query $\rightarrow$ $O(log^d n + k)$, che può essere migliorato a $O(log^{d-1} n + k)$ con fractional cascading.
-    \end{itemize}
+Anche il range tree, come il kd-tree si presta bene ad una sua estensione in dimensioni maggiori, nel dettaglio dato un insieme di punti $P$ in uno spazio $d-dimensionale$ è possibile costruire un albero binario di ricerca basandosi sulla prima coordinata, successivamente per ognuno dei nodi $v$ viene associata una struttura $J_{assoc}(v)$, la quale sarà un range tree di dimensione $d-1$. Il processo procede costruendo ricorsivamente gli altri alberi associati, esso termina quando i punti sono confinati ad una singola dimensione.
 
-    \textbf{Dimostrazione temmpo di costruzione:} Chiamiamo $T_d(n)$ il tempo di costruzione per un range tree in un set di $n$ punti in uno spazio $d-dimensionale$. La sua costruzione prevede la costruzione di un albero binario di ricerca in tempo $O(n \log n)$ e la costruzione strutture associate. Il costo di costruzione di tutte le strutture associate ad un dato livello è $O(T_{d-1}(n))$ perchè gli alberi associati a nodi dello stesso livello contengono tutti i punti di $P$. Il costo totale di costruzione $T_d(n) = O(n \log n) + O(\log n) \cdot T_{d-1}(n)$. Risolvendo questa ricorrenza otteniamo $O(n \log^{d-1} n)$.
-    \textit{Questo si può dimostrare in quanto $T_d(n) = n \log n + (\log n) \cdot T_{d-1}(n)$ si può anche scrivere come $T_d(n) = n \log n + (\log n) \cdot [ n \log n + (\log n) \cdot T_{d-2}(n) ]$ utilizzando il fatto che $T_{d-1}(n) = n \log n + (\log n) \cdot T_{d-2}(n)$ e ricordando che $T_2(n) = O(n \log n)$. \\ Otteniamo quindi che $T_d(n) = n \log n + n \log^2 n + n \log^3 n + \dots + n \log^{d-1} n$ da cui è facile concludere che $T_d(n) = O(n \log^{d-1} n)$ per l'algebra degli O grandi.}
-    \textbf{Dimostrazione temmpo di query:} Chiamiamo $Q_d(n)$ il tempo di query per un range tree in un set di $n$ punti in uno spazio $d-dimensionale$, senza contare il tempo per riportare i punti. La ricerca parte dall'albero di primo livello con la ricerca dei punti desiderati, che richiede tempo $O(\log n)$ e poi precede ricorsivamente nei sottoalberi associati. Il costo totale di query $Q_d(n) = O(\log n) + O(\log n) \cdot Q_{d-1}(n)$. Risolvendo questa ricorrenza otteniamo $O(\log^{d}n)$.
-    \textit{Questo si può dimostrare come sopra ricordando che $Q_2(n) = O(\log^2n)$.}
-    Dobbiamo poi aggiungere il tempo per riportare i punti, che è $O(k)$, da cui otteniamo $O(\log^d n + k)$.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/3_2}
+\caption{Range tree in dimensioni maggiori}
+\label{fig:range_tree_d_dimensionale}
+\end{figure}
 
-% Composite-number space
+\noindent Per quanto riguarda l'algortimo di query questo è molto simile al caso bidimensionale, viene usato l'albero di primo livello per trovare gli $O(\log n)$ nodi i cui sottoinsiemi canonici contengono i punti la cui prima coordinata sta nel range richiesto, si procede poi ricorsivamente ad utilizzare gli alberi relativi alle altre dimensioni per individuare i punti richiesti, terminando al raggiungimento dell'ultimo albero, nel quale sono conservati i punti, facilmente riportabili se appartenenti al range di query. 
+
+%Anche qui capire se mantenerlo oppure no
+\textbf{Complessità:}
+\begin{itemize}
+    \item Spazio $\rightarrow$ $O(n log^{d-1} n)$
+    \item Tempo di costruzione $\rightarrow$ $O(n log^{d-1} n)$
+    \item Tempo di query $\rightarrow$ $O(log^d n + k)$, che può essere migliorato a $O(log^{d-1} n + k)$ con fractional cascading.
+\end{itemize}
+
+\subsection{Complessità costruzione}
+La costruzione di un range tree multidimensionale prevede la costruzione di un albero binario di ricerca in tempo $O(n \log n)$ e la costruzione strutture associate. Definendo $T_d(n)$ il tempo di costruzione per un range tree in un set di $n$ punti in uno spazio $d-dimensionale$, il costo di costruzione di tutte le strutture associate ad un dato livello è $O(T_{d-1}(n))$ perchè gli alberi associati a nodi dello stesso livello contengono tutti i punti di $P$. Il costo totale di costruzione $T_d(n) = O(n \log n) + O(\log n) \cdot T_{d-1}(n)$. Risolvendo questa ricorrenza otteniamo $O(n \log^{d-1} n)$ \footnote{Questo si può dimostrare in quanto $T_d(n) = n \log n + (\log n) \cdot T_{d-1}(n)$ si può anche scrivere come $T_d(n) = n \log n + (\log n) \cdot [ n \log n + (\log n) \cdot T_{d-2}(n) ]$ utilizzando il fatto che $T_{d-1}(n) = n \log n + (\log n) \cdot T_{d-2}(n)$ e ricordando che $T_2(n) = O(n \log n)$ si ottiene che $T_d(n) = n \log n + n \log^2 n + n \log^3 n + \dots + n \log^{d-1} n$, da cui è facile concludere che $T_d(n) = O(n \log^{d-1} n)$}.
+
+\subsection{Complessità query}
+La ricerca in un range tree d-dimensionale parte dall'albero di primo livello, ricercando i nodi la cui prima coordinata appartiene al query range, in tempo in tempo $O(\log n)$, procedendo poi ricorsivamente nei sottoalberi associati. Chiamando $Q_d(n)$ il tempo di query per un range tree in un set di $n$ punti in uno spazio $d-dimensionale$ (escluso il tempo per riportare i punti), il costo totale di query $Q_d(n) = O(\log n) + O(\log n) \cdot Q_{d-1}(n)$. Risolvendo questa ricorrenza otteniamo $O(\log^d n)$ al quale va aggiunto il tempo per riportare i punti, pari a $O(k)$, da cui otteniamo $O(\log^d n + k)$.
+% \textit{Questo si può dimostrare come sopra ricordando che $Q_2(n) = O(\log^2 n)$.}
+
 \section{Composite-number space}
-Per risolvere il problema dei punti che hanno stessa coordinata $x$ o $y$ dobbiamo osservare che mon abbiamo mai assunto che le coordinate debbano essere valori reali, il nostro unico requisito è che siano ordinabili in modo che possiamo comparare due coordinate e calcolarne il valore mediano.
-\\
-Sostituiamo quindi ad ogni coordinata elementi di un insieme chiamato \textit{composite-number space}, l'insieme di tutte le coppie ordinate di numeri reali, che viene definito per due numeri reali $a$ e $b$ come $(a|b)$. 
-\\ Definiamo poi un ordinamento in questo spazio in questo modo: 
+\label{sec:composite-number-space}
+La forte limitazione di non permettere la presenza di punti con stessa coordinata $x$ o $y$ nel range tree può essere superata osservando che non viene mai fatta l'assunzione che le coordinate debbano essere valori reali, viene unicamente richiesto che siano ordinabili per permetterne la comparazione e il calcolo del valore mediano. Ogni coordinata può essere quindi rappresentata da un elemento in un insieme ordinato chiamato \textit{composite-number space}, composto da coppie ordinate di numeri reali; per due numeri reali $a$ e $b$ un elemento di questo spazio viene definito come $(a \mid b)$. Essendo un insieme ordinato, è possibile definire un ordinamento totale su di esso, che permette di confrontare due elementi e di calcolare il valore mediano. In particolare
+$(a, b) < (a', b') \iff a < a' \text{ oppure } (a = a' \text{ e } b < b')
+$
 
-$(a, b) < (a', b') \iff 
-\begin{cases} 
-a < a' & \text{se } a \neq a' \\
-b < b' & \text{se } a = a' 
-\end{cases}$
-Notiamo che un punto $p:=(p_x,p_y)$ può essere rappresentato in questo spazio come $p':=(p_x|p_y), (p_y|p_x)$, in questo modo anche i punti che hanno stessa coordinata $x$ o $y$ saranno distinti. 
-\textbf{Osservazione:} Se vogliamo i punti che sono in un intervallo $R=[x:x'] \cdot [y:y']$ cerchiamo i punti che sono in $R'=[(x|-\infty) : (x'|+\infty)] \cdot [(-\infty|y) : (+\infty|y')]$. 
-Può essere facilmente dimostrato che $p \in R$ se e solo se $p' \in R'$.
+\noindent Un punto $p:=(p_x,p_y)$ nello spazio dei numeri reali può essere rappresentato nel \textit{composite-number space} come $p':=(p_x|p_y), (p_y|p_x)$, in questo modo anche i punti che hanno stessa coordinata $x$ o $y$ saranno distinti. La ricerca di punti che stanno in un query range $R=[x:x'] \cdot [y:y']$ nello spazio bidimensionale dei numeri reali può essere facilmente risolta trasformando $R$ in un query range nel \textit{composite-number space}, in particolare $R'=[(x|-\infty) : (x'|+\infty)] \cdot [(-\infty|y) : (+\infty|y')]$; può essere facilmente dimostrato che $p \in R \iff p' \in R'$.
 
+%VA RIGUARDATO
 \section{Fractional cascading}
-Con il fractional cascading è possibile risolvere le query in un range tree in tempo $O(\log n+ k)$, per poter raggiungere questo dobbiamo risolvere le query nelle strutture associate in tempo $O(1+k_v)$. In generale questo non è possibile, ma sfrutturemo il fatto di dover effettuare molte richerche sullo stesso range di query $[y:y']$ per velocizzare il tempo totale di ricerca. 
+\label{sec:fractional-cascading}
+Con il fractional cascading è possibile risolvere le query in un range tree in tempo $O(\log n+ k)$, per poter raggiungere questo risolvato è necessario risolvere le query nelle strutture associate in tempo $O(1+k_v)$. In generale questo non è possibile, viene però sfrutttato il fatto di dover effettuare molte ricerche sullo stesso range di query $[y:y']$ per velocizzarne il tempo totale. L'idea alla base del \textit{fraction cascading} è quella di partire da due insiemi di numeri reali, $S_1$ e $S_2$ con gli elementi conservati in due array $A_1$ e $A_2$ ordinati. Supponiamo di voleer riportare tutti gli elementi di $S_1$ e $S_2$ che appartengono ad un intervallo $[y:y']$, possiamo quindi cercare quindi in $A_1$ con una ricerca binaria l'elemento più piccolo che è maggiore o uguale a $y$, in tempo $O(\log n)$, e poi scorrere l'array per riportare tutti gli elementi che appartengono all'intervallo. Per cercare in $A_2$ potremmo procedere alla stessa maniera, ma se $A_1 \subset A_2$ possiamo evitare una seconda ricerca binaria in $A_2$ utilizzando dei puntatori da $A_1$ a $A_2$ tali per cui se $A_1[i]$ è il più piccolo elemento in $A_1$ che è maggiore o uguale a $y$, allora $A_2[j]$ è il più piccolo elemento in $A_2$ che è maggiore o uguale a $y$. In questo modo, dopo aver effettuato una sola ricerca binaria in $A_1$, possiamo trovare l'elemento più piccolo in $A_2$ che è maggiore o uguale a $y$ in tempo $O(1)$ seguendo il puntatore, e poi scorrere l'array per riportare tutti gli elementi che appartengono all'intervallo. In \ref{fig:fractional_cascading} è mostrato un esempio di come vengono costruiti gli array $A_1$ e $A_2$ e i puntatori tra di essi.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.65\textwidth, height=0.25\textwidth]{img/3_3}
+\caption{Fractional cascading}
+\label{fig:fractional_cascading}
 \end{figure} 
-    Con puntatori tra $A_1$ e $A_2$ possiamo risolvere velocemente la seconda query in tempo $O(1+k)$. 
-    \\
-    Notiamo che $P(lc(v))$ e $P(rc(v))$ sono sottoinsiemi di $P(v)$ e li salviamo in un array anziche in un albero binario per sfruttare quanto detto prima. Inoltre $A(v)$ salva sia un puntatore a $A(lc(v))$ che a $A(rc(v))$.
-    % tali che in A[i](v) punta a A(lc(v)) alla posizione j in cui A[j](lc(v)) è il più piccolo elemento maggiore o uguale ad A[i](v)   
 
-\section{Query nei layered range tree}
-    Cerchiamo $[x:x']$ nell'albero principale travando $O(log n)$ nodi come in un range tree. 
-    Cerchiamo in $A(v_{split})$ la coordinata y più piccola che è $\ge y$, in $O(logn)$ con il binary search. Prendendo $v$ uno dei nodi selezionati riportiamo i punti le cui $y\in[y:y']$, seguiamo poi con i puntatori in tempo lineare verso i figli, riportiamo quindi i punti in tempo $O(1 + k_v)$. Il tempo totale di query è $O(log n + k)$.
+Notiamo che $P(lc(v))$ e $P(rc(v))$ sono sottoinsiemi di $P(v)$ e li salviamo in un array anziche in un albero binario per sfruttare quanto detto prima. Inoltre $A(v)$ salva sia un puntatore a $A(lc(v))$ che a $A(rc(v))$.
+% tali che in A[i](v) punta a A(lc(v)) alla posizione j in cui A[j](lc(v)) è il più piccolo elemento maggiore o uguale ad A[i](v) 
 
+      
+
+\subsection{Query nei layered range tree}
+Cerchiamo $[x:x']$ nell'albero principale travando $O(log n)$ nodi come in un range tree. 
+Cerchiamo in $A(v_{split})$ la coordinata y più piccola che è $\ge y$, in $O(logn)$ con il binary search. Prendendo $v$ uno dei nodi selezionati riportiamo i punti le cui $y\in[y:y']$, seguiamo poi con i puntatori in tempo lineare verso i figli, riportiamo quindi i punti in tempo $O(1 + k_v)$. Il tempo totale di query è $O(log n + k)$.
+
+% DA RIFARE COMPLETAMENTE
 \section{Confronto tra range tree e kd-tree}
     \begin{itemize}
         \item Il range tree ha un costo di costruzione maggiore rispetto al kd-tree, ma è più efficiente per le query.
