@@ -14,7 +14,7 @@ Un quadtree è un albero in cui ogni nodo interno ha quattro figli, lo spazio vi
 \item Tempo di query neighbor $\rightarrow$ $O(d+1)$ 
 \end{itemize}
 
-\noindent In figura\ref{fig:4_2} sono rappresentate le componenti principali di un nodo interno $v$. In particolare gli \textit{angoli} indicano i vertici del quadrato $\sigma_v$, i \textit{lati del quadrato} indicano le linee che uniscono due angoli consecutivi del quadrato e i \textit{bordi} indicano le suddivisioni presenti sul lato di un quadrato, infatti un lato può contenere uno o più bordi. Sulle base dei bordi è possibile definire se due quadrati sono adiacenti, questo accade se ne condividono uno.
+\noindent In figura \ref{fig:4_2} sono rappresentate le componenti principali di un nodo interno $v$. In particolare gli \textit{angoli} indicano i vertici del quadrato $\sigma_v$, i \textit{lati del quadrato} indicano le linee che uniscono due angoli consecutivi del quadrato e i \textit{bordi} indicano le suddivisioni presenti sul lato di un quadrato, infatti un lato può contenere uno o più bordi. Sulle base dei bordi è possibile definire se due quadrati sono adiacenti, questo accade se ne condividono uno.
 
 \begin{figure}[htbp]
 \centering
@@ -28,7 +28,7 @@ La costruzione di un quadtree avviene ricorsivamente, dividendo lo spazio in qua
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.5\textwidth, height=0.25\textwidth]{img/4_3}
+\includegraphics[width=0.4\textwidth, height=0.25\textwidth]{img/4_3}
 \caption{Distribuzione non bilanciata dei punti}
 \label{fig:4_3}
 \end{figure}
@@ -61,7 +61,7 @@ L'algoritmo \ref{algo:northneighbor} permette di effettuare la ricerca anche dat
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\textwidth, height=0.25\textwidth]{img/4_5}
+    \includegraphics[width=0.6\textwidth, height=0.3\textwidth]{img/4_5}
     \caption{Ricerca del vicino in direzione nord di un nodo interno}
     \label{fig:4_5}
 \end{figure}

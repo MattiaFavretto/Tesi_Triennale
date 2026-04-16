@@ -1,11 +1,11 @@
 \chapter{Introduzione}
 
 \section{Ricerca unidimensionale}
-Le query posso essere interpretate in maniera geometrica trasformando i record in un database in punti in uno spazio d-dimensionale. Cercare valori in un intervallo di d attributi equivale a cercare punti che stanno in un quadrato d-dimensionale con lati paralleli agli assi, questo tipo di query si chiamano \textit{rectangular range query} o \textit{orthogonal range query}. Le query multidimensionali sono un'estensione delle query unidimensionali, per cui è importante comprendere prima come funzionano queste ultime, in particolare la ricerca di punti unidimensionali in un intervallo.
+Le query possono essere interpretate in maniera geometrica trasformando i record in un database in punti in uno spazio d-dimensionale. Cercare valori in un intervallo di d attributi equivale a cercare punti che stanno in un quadrato d-dimensionale con lati paralleli agli assi, questo tipo di query si chiamano \textit{rectangular range query} o \textit{orthogonal range query}. Le query multidimensionali sono un'estensione delle query unidimensionali, per cui è importante comprendere prima come funzionano queste ultime, in particolare la ricerca di punti unidimensionali in un intervallo.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{img/1_1}
+    \includegraphics[width=0.5\textwidth, height=0.5\textwidth]{img/1_1}
     \caption{Query tridimensionale}
 \end{figure}
  
@@ -17,11 +17,11 @@ Per riportare tutti i punti contenuti nel range $[x:x']$, l'idea è di cercare g
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=1\textwidth]{img/1_2}
+    \includegraphics[width=0.75\textwidth, height=0.4\textwidth]{img/1_2}
     \caption{Ricerca unidimensionale}
 \end{figure}
 
-Più nel dettaglio, la ricerca delle foglie viene effettuata in un sottoalbero con radice in $v_{split}$, dove $v_{split}$ rappresenta il nodo in cui percorso di ricerca di $x$ e $x'$ si divide. Questo nodo viene individuato mediante la subroutine FINDSPLITNODE e poi la ricerca prosegue da $v_{split}$ verso $x$, riportiamo le foglie nel sottoalbero destro quando il percorso va a sinistra, prosegue poi da $v_{split}$ verso $x'$, riportiamo le foglie nel sottoalbero sinistro quando il percorso va a destra. Viene infine verificato se$\mu$ e $\mu'$ $\in$ $[x:x']$. Per riportare le foglie di un sottoalbero si usa la subroutine REPORTSUBTREE($v$), che richiede tempo $O(k)$, dove $k$ è il numero di foglie riportate, questo in quanto il numero di nodi interni è minore rispetto al numero di foglie.
+Più nel dettaglio, la ricerca delle foglie viene effettuata in un sottoalbero con radice in $v_{split}$, dove $v_{split}$ rappresenta il nodo in cui percorso di ricerca di $x$ e $x'$ si divide. Questo nodo viene individuato mediante la subroutine FINDSPLITNODE e poi la ricerca prosegue da $v_{split}$ verso $x$, riportiamo le foglie nel sottoalbero destro quando il percorso va a sinistra, prosegue poi da $v_{split}$ verso $x'$, riportiamo le foglie nel sottoalbero sinistro quando il percorso va a destra. Viene infine verificato se $\mu$ e $\mu'$ $\in$ $[x:x']$. Per riportare le foglie di un sottoalbero si usa la subroutine REPORTSUBTREE($v$), che richiede tempo $O(k)$, dove $k$ è il numero di foglie riportate, questo in quanto il numero di nodi interni è minore rispetto al numero di foglie.
 
 \noindent\textit{Input:} Un albero $J$ e due valori $x$ e $x'$ con $x \le x'$ \\
 \noindent\textit{Output:} Il nodo $v$ in cui il percorso di ricerca di $x$ e $x'$ si divide oppure la foglia in cui entrambi i percorsi terminano

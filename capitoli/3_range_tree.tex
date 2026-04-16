@@ -16,12 +16,13 @@ Si utilizza anche la notazione per cui l'albero principale $J$ viene definito \t
 %     \includegraphics[width=0.25\textwidth, height=0.25\textwidth]{img/3_1}
 % \end{figure}
 
-\noindent Per garantire che la struttura funzioni correttamente due punti dell'insieme $P$ non possono lo dello valore della coordinata $x$ o $y$, si veda la sezione \ref{sec:composite-number-space} per la gestione di insiemi che non sono del tipo specificato in precedenza.
+\noindent Per garantire che la struttura funzioni correttamente due punti dell'insieme $P$ non possono avere lo stesso valore della coordinata $x$ o $y$, si veda la sezione \ref{sec:composite-number-space} per la gestione di insiemi che non sono del tipo specificato in precedenza.
 
 \section{Costruzione del Range Tree Bidimensionale}
 
 \noindent\textit{Input:} Un set di punti $P$ in 2 dimensioni \\
 \noindent\textit{Output:} La radice di un 2D range tree
+
 \begin{algorithm}[H]
 \caption{BUILD2DRANGETREE}
 \label{algo:build2drangetree}
@@ -90,7 +91,7 @@ Anche il range tree, come il kd-tree si presta bene ad una sua estensione in dim
 \label{fig:range_tree_d_dimensionale}
 \end{figure}
 
-\noindent Per quanto riguarda l'algortimo di query questo è molto simile al caso bidimensionale, viene usato l'albero di primo livello per trovare gli $O(\log n)$ nodi i cui sottoinsiemi canonici contengono i punti la cui prima coordinata sta nel range richiesto, si procede poi ricorsivamente ad utilizzare gli alberi relativi alle altre dimensioni per individuare i punti richiesti, terminando al raggiungimento dell'ultimo albero, nel quale sono conservati i punti, facilmente riportabili se appartenenti al range di query. 
+\noindent Per quanto riguarda l'algoritmo di query questo è molto simile al caso bidimensionale, viene usato l'albero di primo livello per trovare gli $O(\log n)$ nodi i cui sottoinsiemi canonici contengono i punti la cui prima coordinata sta nel range richiesto, si procede poi ricorsivamente ad utilizzare gli alberi relativi alle altre dimensioni per individuare i punti richiesti, terminando al raggiungimento dell'ultimo albero, nel quale sono conservati i punti, facilmente riportabili se appartenenti al range di query. 
 
 %Anche qui capire se mantenerlo oppure no
 \begin{itemize}
@@ -126,7 +127,7 @@ Con il fractional cascading è possibile risolvere le query in un range tree in 
 \label{fig:fractional_cascading}
 \end{figure} 
 
-Notiamo che $P(lc(v))$ e $P(rc(v))$ sono sottoinsiemi di $P(v)$ e li salviamo in un array anziche in un albero binario per sfruttare quanto detto prima. Inoltre $A(v)$ salva sia un puntatore a $A(lc(v))$ che a $A(rc(v))$.
+\noindent Notiamo che $P(lc(v))$ e $P(rc(v))$ sono sottoinsiemi di $P(v)$ e li salviamo in un array anziche in un albero binario per sfruttare quanto detto prima. Inoltre $A(v)$ salva sia un puntatore a $A(lc(v))$ che a $A(rc(v))$.
 % tali che in A[i](v) punta a A(lc(v)) alla posizione j in cui A[j](lc(v)) è il più piccolo elemento maggiore o uguale ad A[i](v) 
 
       

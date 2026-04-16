@@ -426,10 +426,10 @@ OUTPUT out/capitoli/4_quadtree.aux
 INPUT ./capitoli/4_quadtree.tex
 INPUT ./capitoli/4_quadtree.tex
 INPUT capitoli/4_quadtree.tex
-INPUT ./img/4_1.jpeg
-INPUT ./img/4_1.jpeg
-INPUT ./img/4_1.jpeg
-INPUT ./img/4_1.jpeg
+INPUT ./img/4_1.png
+INPUT ./img/4_1.png
+INPUT ./img/4_1.png
+INPUT ./img/4_1.png
 INPUT ./img/4_2.png
 INPUT ./img/4_2.png
 INPUT ./img/4_2.png
