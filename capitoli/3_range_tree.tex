@@ -3,7 +3,7 @@ Un range tree bidimensionale è composto da un albero principale binario bilanci
 Si utilizza anche la notazione per cui l'albero principale $J$ viene definito \textit{albero di primo livello} e gli albero secondari $J_{assoc}$ vengono definiti \textit{alberi di secondo livello}. Viene definito sottoinsieme canonico $P(v)$ l'insieme dei punti che si trovano nelle foglie del sottoalbero con radice in $v$, ad esempio il sottoinsieme canonico della radice è l'intero insieme $P$.
 
 % Decidere se lasciarlo o no in base anche a ciò che diciamo del kd-tree
-\textbf{Complessità della struttura:}
+% \textbf{Complessità della struttura:}
 \begin{itemize}
     \item Spazio: $O(n \log n)$
     \item Tempo di costruzione: $O(n \log n)$
@@ -136,8 +136,8 @@ Cerchiamo $[x:x']$ nell'albero principale travando $O(log n)$ nodi come in un ra
 Cerchiamo in $A(v_{split})$ la coordinata y più piccola che è $\ge y$, in $O(logn)$ con il binary search. Prendendo $v$ uno dei nodi selezionati riportiamo i punti le cui $y\in[y:y']$, seguiamo poi con i puntatori in tempo lineare verso i figli, riportiamo quindi i punti in tempo $O(1 + k_v)$. Il tempo totale di query è $O(log n + k)$.
 
 % DA RIFARE COMPLETAMENTE
-\section{Confronto tra range tree e kd-tree}
-    \begin{itemize}
-        \item Il range tree ha un costo di costruzione maggiore rispetto al kd-tree, ma è più efficiente per le query.
-        \item Il range tree richiede più spazio rispetto al kd-tree a causa della necessità di memorizzare alberi secondari, mentre il kd-tree utilizza una struttura più compatta.
-    \end{itemize}
+% \section{Confronto tra range tree e kd-tree}
+%     \begin{itemize}
+%         \item Il range tree ha un costo di costruzione maggiore rispetto al kd-tree, ma è più efficiente per le query.
+%         \item Il range tree richiede più spazio rispetto al kd-tree a causa della necessità di memorizzare alberi secondari, mentre il kd-tree utilizza una struttura più compatta.
+%     \end{itemize}
