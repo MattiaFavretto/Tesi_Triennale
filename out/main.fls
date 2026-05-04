@@ -301,9 +301,6 @@ INPUT out/capitoli/5_r_tree.aux
 INPUT out/capitoli/6_test_e_confronti.aux
 INPUT out/capitoli/6_test_e_confronti.aux
 INPUT out/capitoli/6_test_e_confronti.aux
-INPUT out/capitoli/7_conclusione.aux
-INPUT out/capitoli/7_conclusione.aux
-INPUT out/capitoli/7_conclusione.aux
 OUTPUT out/main.aux
 INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 INPUT /usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -474,12 +471,9 @@ OUTPUT out/capitoli/6_test_e_confronti.aux
 INPUT ./capitoli/6_test_e_confronti.tex
 INPUT ./capitoli/6_test_e_confronti.tex
 INPUT capitoli/6_test_e_confronti.tex
-INPUT ./capitoli/7_conclusione.tex
-INPUT ./capitoli/7_conclusione.tex
-OUTPUT out/capitoli/7_conclusione.aux
-INPUT ./capitoli/7_conclusione.tex
-INPUT ./capitoli/7_conclusione.tex
-INPUT capitoli/7_conclusione.tex
+INPUT out/main.bbl
+INPUT out/main.bbl
+INPUT out/main.bbl
 INPUT out/main.aux
 INPUT out/capitoli/1_introduzione.aux
 INPUT out/capitoli/1_introduzione.aux
@@ -499,9 +493,6 @@ INPUT out/capitoli/5_r_tree.aux
 INPUT out/capitoli/6_test_e_confronti.aux
 INPUT out/capitoli/6_test_e_confronti.aux
 INPUT out/capitoli/6_test_e_confronti.aux
-INPUT out/capitoli/7_conclusione.aux
-INPUT out/capitoli/7_conclusione.aux
-INPUT out/capitoli/7_conclusione.aux
 INPUT out/main.out
 INPUT out/main.out
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk

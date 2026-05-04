@@ -1,0 +1,9 @@
+\begin{thebibliography}{1}
+
+\bibitem{guttman1984r}
+Antonin Guttman.
+\newblock R-trees: A dynamic index structure for spatial searching.
+\newblock In {\em Proceedings of the 1984 ACM SIGMOD international conference
+  on Management of data}, pages 47--57, 1984.
+
+\end{thebibliography}
