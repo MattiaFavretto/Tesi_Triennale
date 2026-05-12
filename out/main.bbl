@@ -1,9 +1,27 @@
 \begin{thebibliography}{1}
 
+\bibitem{X_tree}
+Stefan Berchtold, Daniel~A. Keim, and Hans-Peter Kriegel.
+\newblock The x-tree: An index structure for high-dimensional data.
+\newblock In {\em Proceedings of the 22th International Conference on Very
+  Large Data Bases}, VLDB '96, page 28–39, San Francisco, CA, USA, 1996.
+  Morgan Kaufmann Publishers Inc.
+
+\bibitem{kd_tree_finding}
+Jerome~H. Friedman, Jon~Louis Bentley, and Raphael~Ari Finkel.
+\newblock An algorithm for finding best matches in logarithmic expected time.
+\newblock {\em ACM Trans. Math. Softw.}, 3(3):209–226, September 1977.
+
 \bibitem{guttman1984r}
 Antonin Guttman.
 \newblock R-trees: A dynamic index structure for spatial searching.
 \newblock In {\em Proceedings of the 1984 ACM SIGMOD international conference
   on Management of data}, pages 47--57, 1984.
+
+\bibitem{limitquadtree}
+D.~T. Lee and C.~K. Wong.
+\newblock Worst-case analysis for region and partial region searches in
+  multidimensional binary search trees and balanced quad trees.
+\newblock {\em Acta Inf.}, 9(1):23–29, March 1977.
 
 \end{thebibliography}

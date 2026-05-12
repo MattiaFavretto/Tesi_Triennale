@@ -319,9 +319,6 @@ INPUT out/main.out
 OUTPUT out/main.out
 INPUT /usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
-INPUT out/main.glsdefs
-INPUT out/main.glsdefs
-INPUT out/main.glsdefs
 INPUT ./frontespizio.tex
 INPUT ./frontespizio.tex
 INPUT ./frontespizio.tex

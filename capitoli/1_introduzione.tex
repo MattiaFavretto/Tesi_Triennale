@@ -1,6 +1,6 @@
 \chapter{Introduzione}
 
-\section{Ricerca unidimensionale}
+\section{Ricerca Unidimensionale}
 Le query possono essere interpretate in maniera geometrica trasformando i record in un database in punti in uno spazio d-dimensionale. Cercare valori in un intervallo di d attributi equivale a cercare punti che stanno in un quadrato d-dimensionale con lati paralleli agli assi, questo tipo di query si chiamano \textit{rectangular range query} o \textit{orthogonal range query}. Le query multidimensionali sono un'estensione delle query unidimensionali, per cui è importante comprendere prima come funzionano queste ultime, in particolare la ricerca di punti unidimensionali in un intervallo.
 
 \begin{figure}[htbp]
@@ -11,7 +11,7 @@ Le query possono essere interpretate in maniera geometrica trasformando i record
  
 Definiamo con $P=\{p_1,p_2,...\}$ l'insieme di punti unidimensionale, con $J$ un albero binario bilanciato nelle cui foglie sono presenti i punti di $P$ e nei nodi interni valori di split per guidare la ricerca. Il valore di split $x_v$ in un nodo $v$ è un valore che divide i punti in due insiemi, quelli minori o uguali a $x_v$ e quelli strettamente maggiori di $x_v$. I punti minori sono conservati nel sottoalbero sinistro, radicato in $lc(v)$, ossia il figlio sinistro di $v$, mentre i punti maggiori sono conservati nel sottoalbero destro, radicato in $rc(v)$, ossia il figlio destro di $v$. L'utilizzo di un albero binario bilanciato per la conservazione dei punti è quasi sempre preferibile rispetto ad un array in quanto gli alberi permettono operazioni di ricerca efficienti in tempo logaritmico.
 
-\subsection{Algoritmo di ricerca}
+\subsection{Algoritmo di Ricerca}
 
 Per riportare tutti i punti contenuti nel range $[x:x']$, l'idea è di cercare gli estremi $x$ e $x'$, ottenendo come risultato $\mu$ e $\mu'$, le foglie in cui la ricerca di $x$ e $x'$ termina. Vengono quindi riportate tutte le foglie comprese in $[\mu:\mu']$ e, se appartenenti all'intervallo, anche $\mu$ e $\mu'$.
 
@@ -64,7 +64,7 @@ $v_{split} \leftarrow$ FINDSPLITNODE($J,x,x'$)\;
     \textit{(Follow the path to $x'$ and report the points in the subtrees left of the path)}\;
 }
 \end{algorithm}
-\subsection{Correttezza}
+\subsubsection{Correttezza}
 Per dimostrare la correttezza dell'algoritmo, dobbiamo dimostrare prima di tutto che ogni punto $p$ riportato appartiene all'intervallo $[x:x']$, questo accade attraverso una chiamata a REPORTSUBTREE o attraverso una verifica diretta. Possiamo quindi distinguere due situazioni, la prima è quella in cui $p$ è contenuto in una foglia in cui il percorso di ricerca verso $x$ o $x'$ termina, in questa situazione $p$ è stato verificato direttamente. Se $p$ è invece riportato grazie ad una chiamata a REPORTSUBTREE possiamo assumere che questa chiamata sia stata effettuata in un nodo $v$ il quale si trova nel percorso di ricerca verso $x$, per cui REPORTSUBTREE deve essere stata chiamata su $rc(v)$, figlio destro di $v$. Dato che $v$ si trova nel sottoalbero sinistro di $v_{split}$, $p \le x_{v_{split}}$ e quindi $p < x'$. Inoltre il percorso di ricerca verso $x$ in corrispondenza del nodo $v$ è andato a sinistra (REPORTSUBTREE è stato invocato su $rc$), da cui segue che $x \le p$ che può anche essere letta come $p \ge x$. Grazie ai due punti precedenti possiamo concludere che $p \in [x;x']$. Perchè l'algoritmo sia corretto è inoltre necessario verificare che ogni punto $p$ che sta nell'intervallo $[x:x']$ viene riportato. La nostra ipotesi è che $v$ sia l'antenato più profondo della foglia $\mu$ visitata dall'algoritmo, tale che $\mu$ contenga il punto $p \in [x;x']$. Dobbiamo dimostrare che $v = \mu$ e questo può essere dimostrato per assurdo assumendo che $v \ne \mu$. Grazie a questa assunzione ne deduciamo che $v$ non può essere visitato con una chiamata a REPORTSUBTREE (altrimenti tutte le sue foglie, inclusa $\mu$, sarebbero visitate), per cui deve essere stato visitato durante il percorso di ricerca verso $x$, $x'$ o entrambi. Consideriamo il caso in cui $v$ sia stato visitato nel percorso di ricerca verso $x$, gli altri casi sono analoghi. In questa condizione $\mu$ deve appartenere al sottoalbero sinistro di $v$ e il percorso di ricerca deve andare a destra (se andasse a sinistra visiterebbe $\mu$), allora $p<x$, il che contraddice l'ipotesi confermando che $v = \mu$. Notiamo che se invece $\mu$ appartenesse al sottoalbero destro di $v$ e il percorso di ricerca procedesse a sinistra di $v$ la foglia $\mu$ sarebbe riportata con REPORTSUBTREE, che contradirrebbe comunque l'ipotesi.
 
 \subsection{Complessità}

@@ -53,7 +53,7 @@ Il passo più costoso della costruzione è trovare il valore di split, questo co
 \end{equation}
 dove il termine $O(n) + 2T(\lceil n/2 \rceil)$ è dovuto al fatto che per costruire un nodo $v$ con $n$ punti associati, dobbiamo trovare il valore di split in tempo $O(n)$, costruire le due liste dei figli sempre in tempo $O(n)$ e ripetere il processo per ognuno dei due figli, i quali contengono $\lceil n/2 \rceil$ punti associati. Dato che ogni livello dell'albero ha esattamente $n$ punti associati, il costo di costruzione per ciascun livello è $O(n)$, il costo totale di costruzione è $O(n \log n)$ essendo questo un albero binario bilanciato con $O(\log n)$ livelli.
 
-\section{Algoritmo di Ricerca}
+\section{Algoritmo di Ricerca per Range Query}
 L'utilizzo principale di questa struttura dati è quella di rispondere a query bidimensionali, in particolare la ricerca  di punti in un range $[x:x'] \times [y:y']$, che da questo punto nomineremo \textit{rettangolo di query}. L'algoritmo è robusto rispetto ad una generica regione di query $R$, infatti non si suppone mai che essa sia rettangolare, la consideriamo tale nel proseguio di questa sezione unicamente per semplicità di esposizione. Per comprendere l'algoritmo di ricerca in un kd-tree è importante notare che ogni nodo $v$ è associato ad una regione rettangolare del piano (se consideriamo 2-dimensional kd-tree), limitata eventualmente su uno o più lati, indicheremo questa regione spaziale associata ad un nodo con $region(v)$. Notiamo ad esempio che alla radice di $J$ è associato l'intero piano, i figli saranno poi associati a regioni che si ottengono dividendo la regione del nodo padre con una linea verticale o orizzontale a seconda della profondità del nodo. 
 % In figura \ref{fig:2_2} %DA TERMINARE
 
@@ -101,7 +101,7 @@ In figura \ref{fig:2_3} è mostrato l'utilizzo dell'algoritmo di ricerca per rip
 
 \noindent L'algoritmo verifica se $region(rc(v))$ oppure $region(lc(v))$ sono completamente contenute nel range di query $R$ o se lo intersecano, è perciò necessario calcolare le regioni associate a ciascun nodo, il che può essere fatto calcolando $region(v)$ per ciascun nodo $v$ e conservando in esso questa informazione, oppure mantenendo solo l'indicazione della regione corrente associata ad un nodo $v$ e calcolando $region(lc(v))$ e $region(rc(v))$ tramite l'intersezione di $region(v)$ con $l^{left}$ o $l^{right}$, che rappresentano i due sottopiani in cui lo spazio viene diviso dalla linea di split $l$, verticale o orizzontale, del nodo $v$. Nell'ipotesi di questa seconda soluzione l'algoritmo sopra rappresentato deve ricevere come parametro di input $region(v)$, che rappresenta la regione associata al nodo $v$, essa infatti non corrisponde all'intero piano se $v$ non è la radice dell'albero. 
 
-\subsection{Complessità delle Query}
+\subsection{Complessità}
 La subroutine REPORTSUBTREE richiede $O(k)$ tempo, con $k$ il numero di punti da riportare, il numero di nodi che intersecano una regione ma non ne sono completamente contenuti può essere calcolato tramite la seguente ricorrenza, dove $Q(n)$ è il numero di regioni in un kd-tree con $n$ punti in cui la radice contiene una una linea verticale, che rappresentano il bordo destro e sinistro del rettangolo di query (il caso di linea orizzontale è analogo):
 \begin{equation}
     Q(n) = \begin{cases}
@@ -121,6 +121,10 @@ Questo si può spiegare immaginando che una linea verticale $l$ contenuta nella 
 \noindent In figura \ref{fig:2_4} è possibile vedere come la linea verticale intersechi le due regioni verdi e blu e anche le due regioni rosse, è possibile ripetere il passo ricorsivo su queste ultime due.   
 
 \noindent Utilizzando il \textit{master theorem} è possibile calcolare che $Q(n) = O(\sqrt{n})$ per cui la ricerca dei punti in un rettangolo di query può essere eseguita in tempo $O(\sqrt{n}+k)$. Questa analisi è pessimistica in quanto in molte situazioni pratiche il range di query è relativamente piccolo, in particolare se il range di query corrisponde ad un singolo punto il costo è $O(\log n)$ in quanto il numero di regioni intersecate è una per livello.
+
+\section{Ricerca dei Nearest Neighbours}
+Un tipo di ricerca molto utile in applicazioni pratiche è, dato un punto, la ricerca degli $m$ punti più vicini ad esso. Come evidenziato nel documento \cite{kd_tree_finding} questo tipo di ricerca è particolarmente efficiente nei kd-tree, con un costo computazionale pari al $O(\log n)$. 
+% CAPIRE SE ESPANDERE MAGGIORMENTE
 
 \section{Kd-Trees in Dimensioni Superiori}
 

@@ -43,7 +43,7 @@ Gli inserimenti avvengono sempre in una foglia, se l'aggiunta di una entry causa
 \end{figure}
 
 In particolare la scelta della foglia in cui inserire il nuovo elemento avviene scegliendo il figlio che richiede la minima espansione del rettangolo associato al nodo interno, se ci sono più figli che richiedono la stessa espansione si sceglie quello con area minore.
-\subsubsection{Calcolo dell'area minima durante lo split}
+\subsection{Calcolo dell'Area Minima nello Split}
 \begin{itemize}
 \item Algoritmo a costo esponenziale: Vengono generate tutte le possibili combinazioni in cui gli $M+1$ elementi possono essere divisi in due gruppi, per ogni combinazione si calcola l'area totale dei rettangoli e si sceglie quella con area minima.
 \item Algoritmo a costo quadratico: Non è garantita la ricerca dell'area minima. Per formare i due gruppi vengono scelti i due nodi che se messi nello stesso gruppo sprecherebbero l'area maggiore, assegnando poi gli altri elementi in base a quelli che richiedono il minimo aumento di area dei due gruppo, con questa tecnica il costo è quadratico in $M$ e lineare in $d$ (dimensioni). 
@@ -51,11 +51,11 @@ In particolare la scelta della foglia in cui inserire il nuovo elemento avviene 
 \end{itemize}
 Attraverso esperimenti pratici è possibile osservare come la scelta di un valore di $m$ più stringente riduce il tempo di inserimento perchè per rispettare il vincolo di avere almeno $m$ elementi l'algoritmo di split farà meno confronti geometrici (rispetto ad avere un $m$ più basso) per doverlo rispettare.
 
-\subsection{Rimozione di un elemento}
+\subsection{Rimozione di un Elemento}
 Questa operazione differisce invece da quella presente nei B-Tree, in particolare si effettua prima una ricerca per individuare la foglia da cui rimuovere l'elemento, questo perchè l'eliminazione di un elemento può avvenire solamente in una foglia (solo li sono conservati i puntatori agli oggetti).
 Se la rimozione di un elemento causa un underflow (meno di $m$ elementi in un nodo), la foglia viene eliminata, i suoi figli rimanente vengono rilocati e questa eliminazione può propagarsi fino alla radice; inoltre vengono aggiornati i rettangoli associati ai nodi interni rendendoli più piccoli se possibile. Attraverso esperimenti pratici è possibile osservare come la scelta di $m$ influenzi molto le prestazioni di questa operazione, in particolare con valore di $m$ più stringenti il costo dell'eliminazione aumenta, in quanto è più probabile che si verifichi un underflow. La rimozione è inoltre importante per effettuare un update, in quanto la tecnica migliore per il mantenimento delle prestazioni dell'albero è una rimozione e successivamente un inserimento dell'elemento aggiornato.
 
-\subsection{Ulteriori precisazioni}
+\subsection{Precisazioni}
 \label{sec:Ulteriori_precisazioni}
 Attraverso esperimenti pratici è possibile notare come l'occupazione spaziale di un R-Tree sia lineare nel numero di elementi. L'aumento del numero di elementi in un R-Tree comporta un aumento del costo di inserimento e rimozione che, per quanto riguarda l'uso dell'algoritmo quadratico per lo split avviene in maniera evidente con l'aumento della profondità dell'albero, cosa che avviene anche per l'algoritmo lineare ma in maniera meno evidente, si può quindi concludere che inserimento e rimozione sono correlati principalmente con la profondità dell'albero.  La ricerca invece ha un costo temporale per elemento che diminuisce con l'aumentare del numero di elementi, questo perchè il costo predominante della ricerca, ovvero il costo per visitare i nodi interni viene suddiviso su un numero maggiore di elementi. Notiamo inoltre che il costo di ricerca è correlato inoltre con la profondità dell'albero, aumenta quindi all'aumentare della profondità. Secondo alcuni esperimenti svolti da Beckmann si può notare, in maniera controintuitiva, come la scelta dell'algoritmo di split quadratico risulta essere di gran lunga la più efficiente nella maggiore parte delle situazioni prese in esame. 
 
@@ -112,3 +112,6 @@ Gli R-Tree e gli R*-Tree sono sensibili all'ordine nel quale vengono inseriti gl
 
 \subsection{Conclusioni}
 L'R*-Tree è una variante che migliora le prestazioni degli R-Tree in tutti i tipi di query, avendo però un costo in termini spaziali leggermente superiore. L'R*Tree è inoltre particolarmente efficiente se utilizzato per conservare punti, risulta inferiore come prestazioni rispetto ad un 2-level grid \footnote{Il Grid File a due livelli (Nievergelt et al., 1984) è una struttura di partizionamento spaziale basata su array anziché su alberi. Permette inserimenti su disco in tempo quasi costante, ma in presenza di cluster di dati subisce una rapida degradazione delle prestazioni di ricerca.} nella fase di inserimento, ma è più efficiente per quanto riguarda la ricerca.
+
+\section{Approfondimento}
+Per chi interessato ad approfondire ulteriormente gli R-Tree per applicazioni che necessitano di dimensionalità maggiori gli X-Tree \cite{X_tree} sono una variante di R-Tree pensati appositamente per questo compito. 

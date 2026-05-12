@@ -23,7 +23,7 @@ Un quadtree è un albero in cui ogni nodo interno ha quattro figli, lo spazio vi
 \label{fig:4_2}
 \end{figure}
 
-\section{Costruzione di un quadtree}
+\section{Costruzione}
 La costruzione di un quadtree avviene ricorsivamente, dividendo lo spazio in quattro quadranti fino a quando ogni quadrante contiene al massimo un punto. Con questo metodo il quadtree potrebbe non essere bilanciato, non è infatti garantito che una divisione del quadrato $\sigma$ in quattro figli comporti anche una divisione dei punti esattamente in quattro insiemi, potrebbe infatti accadere che tutti i punti cadano in un solo quadrante, come rappresentato in figura \ref{fig:4_3}.
 
 \begin{figure}[htbp]
@@ -52,10 +52,13 @@ Un elemento fondamentale per comprendere la struttura che si viene a creare è l
     \label{fig:4_4}
 \end{figure}
 
-\subsection{Complessità della costruzione}
+\subsection{Complessità}
 Considerando un quadtree con profondità $d$ che contiene $n$ punti si può notare che ogni nodo interno ha quattro figli, per cui il numero totale di foglie è $1+3v$ dove $v$ è il numero di nodi interni, questo segue dal fatto che quando creo un nodo interno perdo una foglia (la foglia che diventa nodo interno) e ne guadagno quattro, che sono i suoi figli. Inoltre ogni nodo interno ha uno o più punti interni al suo quadrato, è possibile notare che i quadrati alla stessa profondità sono disgiunti e coprono completamente lo spazio di interesse per cui il numero totale di nodi interni a una profondità data è al massimo $n$ da cui segue direttamente che il numero di nodi è $O((d+1)n)$. Il tempo richiesto per distribuire i punti nei quadrati di cui il quadtree è composto è lineare nel numero di punti di cui ciascuno è composto, questo valore può essere indicato con $O(n_v)$. Il costo totale è di $O(n)$ per livello, che sommato su tutti i livelli comporta un costo totale di $O((d+1)n)$.
 
-\section{Neighbor finding}
+\section{Range Query}
+In questo elaborato non tratteremo nel dettaglio le range query nel caso di quadtree, si può infatti dimostrare \cite{limitquadtree} che il al caso peggiore il costo computazionale risulta essere il medesimo rispetto ai kd-tree. L'analisi viene fatta calcolando il numero di regioni intersecate dal rettangolo di query e grazie a questo si pone un limite superiore al numero di nodi visitati, che permette di concludere che un range query in un quadtree può essere risolta in tempo $O(n^{1-1/d})$.  
+
+\section{Neighbour Finding}
 Un tipo di ricerca che può essere effettuata su un quadtree in maniera efficiente è la ricerca dei vicini, ovvero la ricerca di nodi che sono adiacenti a un nodo $v$ dato rispetto ad una direzione (N,S,E,W), il risultato sarà un nodo $v'$ tale che $\sigma(v')$ sia vicino a $\sigma(v)$ nella direzione desiderata, spesso il nodo $v$ è una foglia e il risultato desiderato è anch'esso una foglia.
 L'algoritmo \ref{algo:northneighbor} permette di effettuare la ricerca anche dati dei nodi interni $v$, restituendo come risultato un nodo $v'$ tale che $\sigma(v')$ sia vicino a $\sigma(v)$ nella direzione desiderata e tale che $v$ e $v'$ siano alla stessa profondità, se non esiste un nodo adicente a $v$ in quella direzione e alla stessa profondità l'algoritmo restituisce il nodo $v'$ più profondo tale per cui $\sigma(v')$ sia adiacente a $\sigma(v)$, se non dovesse essercene nessuno restituisce $NULL$. La ricerca di un vicino in direzione nord rispetto ad un nodo $v$ può presentare due casi, nel primo il nodo $v$ è il figlio SE/SW, quindi il vicino in direzione nord è il figlio NE/NW del padre di $v$, se invece il nodo $v$ è il figlio NE/NW per cercare il vicino in direzione nord dobbiamo risalire fino a trovare un nodo $\mu$, vicino nord del padre di $v$, se questo è una foglia l'algoritmo termina, altrimenti va cercato il figlio SE/SW di $\mu$. Se, con riferimento alla figura \ref{fig:4_5}, volessimo il vicino nord del nodo il cui quadrato relativo è quello rosso verrebbe restituito il nodo il cui quadrato relativo è quello blu, in quanto si trovano alla stessa profondità.
 
@@ -96,7 +99,7 @@ $\mu \leftarrow$ NORTHNEIGHBOR(parent($v$), $J$)\;
 \noindent L'algoritmo richiede $O(1)$ per ogni chiamata ricorsiva e per ciascuna la profondità del nodo $v$ diminuisce di 1 per cui nel complessivo la ricerca del vicino può essere effettuata in $O(d+1)$. Come è facile aspettarsi gli algoritmi di ricerca di nodi adicanti nelle altre direzioni sono analoghi a quello qui presentato.
 
 % Tranne i due commenti qui è fatto
-\section{Balanciamento quadtree}
+\section{Balanciamento dei Quadtree}
 %Aggiungere i vantaggi del bilanciamento
 Un quadtree è bilanciato se per ogni nodo $v$ e ogni figlio $v'$ di $v$ vale che $d(v) - d(v') \le 1$. L'algoritmo \ref{algo:balancequadtree} permette di bilanciarlo
 
@@ -140,5 +143,5 @@ Ci sono alcuni aspetti del codice \ref{algo:balancequadtree} che è necessario c
 \noindent In figura \ref{fig:4_7} è presente un esempio in cui il quadrato rosso deve essere diviso in quanto adiacente al quadrato blu, il quale ha un figlio (il quadrato verde) che non è una foglia e confina con il quadrato rosso. Il quadrato rosso è quindi adiacente ad un quadrato con lato di dimensione inferiore alla metà del suo lato (i figli del quadrato verde). Un altro aspetto da chiarire dell'algoritmo di bilanciamento è la verifica dei vicini di $\sigma(\mu)$ che devono essere divisi, questo avviene quando $\sigma(\mu)$ è adiacente a un quadrato con lato di dimensione superiore al doppio della sua dimensione del suo lato. È quindi necessario dividere il quadrato adiacente per bilanciare l'albero. La verifica può essere effettuata utilizzando l'algoritmo NORTHNEIGHBOR, supponendo di voler verificare se esiste un vicino nord deve essere diviso.
 
 % mancherebbe da aggiungere la dimostrazione di questa cosa
-\subsection{Complessità dell'albero bilanciato}
+\subsection{Complessità}
 Il processo di bilanciamento comporta, a meno che l'albero non sia già bilanciato, un aumento del numero di nodi $n$ e un aumento del numero di elementi (facce, spigoli, vertici). Dato $J$ un quadtree con $n$ nodi, la sua versione bilanciata è ottenuta attraverso una serie di operazioni di split, che sostituiscono una foglia con un nodo interno e quattro figli, è possibile dimostrare che il numero di operazioni di split è al massimo $8n$ per cui il numero di nodi della versione bilanciata rimane $O(n)$. La complessità dell'algoritmo di bilanciamento è pari a $O((d+1)n)$, questo perchè vengono effettuate un numero costante di operazioni di neighbor finding per nodo, che hanno un costo di $O(d+1)$. 
