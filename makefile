@@ -8,4 +8,4 @@ all:
 	cp out/$(FILENAME).pdf .
 
 clean:
-	rm -rf out
+	rm -rf outm

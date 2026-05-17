@@ -74,6 +74,8 @@ Un albero binario bilanciato occupa $O(n)$ spazio, dove $n$ è il numero di elem
 \section{Precisazioni}
 Nei prossimi capitoli verranno presentate diverse strutture dati, in particolare Kd-tree, Range tree e Quadtree, saranno però trattate considerandole come statiche, come presentate nel libro di De Berg \cite{de2008computational}. Tali strutture possono essere rese dinamiche, permettendo aggiunte oppure eliminazione di elementi. Questo risultato può essere raggiunto utilizzando delle tecniche che permettono di ricostruirle, localmente o globalmente, in seguito ad una modifica degli elementi. Se interessati ad approfondire dettagliatamente questo aspetto consiglio la consultazione del libro \textit{The design of dynamics data structures} \cite{DODS} di Mark H. Overmars in cui sono presentate nel dettaglio tali tecniche con la relativa complessità computazionale. Per quanto riguarda invece gli R-Tree, che verranno presentati nel capitolo 5 di questo elaborato, essi sono stati ideati come strutture dinamiche per cui nel capitolo a loro dedicato saranno presentate anche soluzioni per la modifica dei valori al loro interno. 
 
+Un ulteriore precisazione riguarda i dati spaziali che queste strutture possono gestire, qualunque punto in $d$ dimensioni può essere conservato al loro interno, ma le prestazioni degradano in maniera significativa se il numero di dimensioni cresce oltre le 10/15.  
+
 \subsection{Notazione}
 Nell'elaborato che segue verranno utilizzate le seguenti notazioni:
 \begin{itemize}

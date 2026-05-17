@@ -1,4 +1,17 @@
 \chapter{Confronti fra Strutture}
 
-\section{2-D Range Query}
+\subsection{Quadtree}
+Uno degli aspetti fondamentali che determina se la scelta del quadtree possa essere vantaggiosa è la distribuzione dei dati. Come visto precedentemente la divisione di un quadrato avviene considerando solamente i suoi estremi, non tiene quindi conto della distribuzione dei punti al suo interno. Questo può portare alla formazione di moltissimi quadtrati non contenenti alcun punto, con conseguente spreco di spazio. 
+
+Uno degli aspetti che invece spinge all'uso dei quadtree è che la divisione dello spazio basata unicamente sui quadrati permette di modificare i valori al suo interno in tempo lineare $O(1)$ a meno che non vengano modificati i punti più esterni, che determinano la dimensione del quadrato associato alla radice. 
+
+\subsection{2-D Range Query}
 Grazie al lavoro di \textit{Chazelle} \cite{Chazelle} è possibile dimostrare che una variante del Range Tree è la struttura migliore per il range query in due dimensioni, inoltre lavori successivi dello stesso ricercatore dimostrano che si tratta di una struttura ottima. In particolare questa ha un costo spaziale di $O (\frac{n \log n}{\log \log n })$ e permette un tempo di query di $O(\log n + k)$.
+
+\subsection{Nearest Neighbour}
+Attraverso diverse pubblicazioni è stato dimostrato che la scelta del kd-tree risulta essere ottimale nella ricerca degli $m$ punti più vicini ad un punto dato. 
+
+\subsection{R-Tree}
+Se l'obiettivo è quello di conservare oggetti spaziali con dimensioni non nulle la scelta dell'R*-Tree risulta essere ottimale rispetto alle altre strutture trattate. 
+
+In particolare si preferisce l'R*-Tree rispetto all'R-Tree in quanto risulta essere superiore in tutti gli aspetti considerati da Guttman nella sua pubblicazione, a scapito di un leggero aumento in termini spaziali. 

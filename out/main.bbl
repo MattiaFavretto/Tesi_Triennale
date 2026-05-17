@@ -1,5 +1,12 @@
 \begin{thebibliography}{1}
 
+\bibitem{beckmann1990r}
+Norbert Beckmann, Hans-Peter Kriegel, Ralf Schneider, and Bernhard Seeger.
+\newblock The r*-tree: An efficient and robust access method for points and
+  rectangles.
+\newblock In {\em Proceedings of the 1990 ACM SIGMOD international conference
+  on Management of data}, pages 322--331, 1990.
+
 \bibitem{X_tree}
 Stefan Berchtold, Daniel~A. Keim, and Hans-Peter Kriegel.
 \newblock The x-tree: An index structure for high-dimensional data.
