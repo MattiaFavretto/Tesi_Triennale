@@ -2,13 +2,14 @@
 Un range tree bidimensionale è composto da un albero principale binario bilanciato, costruito sulle coordinate $x$. Ad ogni nodo interno $v$ dell'albero principale associamo un albero secondario $J_{assoc}(v)$ costruito sulle coordinate $y$ dei punti in $P(v)$ (l'insieme dei punti nel sottoalbero radicato in $v$). Ogni nodo dell'albero principale contiene un puntatore alla struttura associata.
 Si utilizza anche la notazione per cui l'albero principale $J$ viene definito \textit{albero di primo livello} e gli albero secondari $J_{assoc}$ vengono definiti \textit{alberi di secondo livello}. Viene definito sottoinsieme canonico $P(v)$ l'insieme dei punti che si trovano nelle foglie del sottoalbero con radice in $v$, ad esempio il sottoinsieme canonico della radice è l'intero insieme $P$.
 
-% Decidere se lasciarlo o no in base anche a ciò che diciamo del kd-tree
-% \textbf{Complessità della struttura:}
+
+\subsection{Caratteristiche}
 \begin{itemize}
-    \item Spazio: $O(n \log n)$
-    \item Tempo di costruzione: $O(n \log n)$
-    \item Tempo di query: $O(\log^2 n + k)$
+    \item Utilizzo Spaziale $\rightarrow$ $O(n \log n)$
+    \item Tempo di Costruzione $\rightarrow$ $O(n \log n)$
+    \item Tempo di Orthogonal Range Query $\rightarrow$ $O(\log^2 n + k)$
 \end{itemize}
+% È orthogonal range query??????'
 
 % io cambierei questa immagine
 % \begin{figure}[htbp]
@@ -33,8 +34,8 @@ Store at the leaves of $J_{assoc}$ not just the $y$-coordinate but the points th
     Make $J_{assoc}$ the associated structure of $v$\;
 }{
     Split $P$ into two subsets: $P_{left}$ (points with $x$-coordinate $\le x_{mid}$), $P_{right}$ (points with $x$-coordinate $> x_{mid}$)\;
-    $v_{left} \leftarrow$ BUILD2DRANGETREE($P_{left}$)\;
-    $v_{right} \leftarrow$ BUILD2DRANGETREE($P_{right}$)\;
+    $v_{left} \leftarrow$ \texttt{BUILD2DRANGETREE}($P_{left}$)\;
+    $v_{right} \leftarrow$ \texttt{BUILD2DRANGETREE}($P_{right}$)\;
     Create node $v$ storing $x_{mid}$\;
     Make $v_{left}$ the left child and $v_{right}$ the right child of $v$\;
     Make $J_{assoc}$ the associated structure of $v$\;
@@ -56,7 +57,7 @@ Una query bidimensionale è realizzata combinando due query unidimensionali di c
 \newpage
 \noindent\textit{Input:} Un 2D range tree $J$ e un rettangolo di query $[x:x'] \times [y:y']$ \\
 \noindent\textit{Output:} I punti in $P \in [x:x'] \times [y:y']$
-$v_{split} \leftarrow$ FINDSPLITNODE($J, x, x'$)\;
+$v_{split} \leftarrow$ \texttt{FINDSPLITNODE}($J, x, x'$)\;
 \begin{algorithm}[H]
 \caption{2DRANGEQUERY}
 \label{algo:2drangequery}
@@ -67,7 +68,7 @@ $v_{split} \leftarrow$ FINDSPLITNODE($J, x, x'$)\;
     $v \leftarrow$ lc($v_{split}$)\;
     \While{$v$ is not a leaf}{
         \If{$x \le x_v$}{
-            1DRANGEQUERY($J_{assoc}$(rc($v$)), $[y:y']$)\;
+            \texttt{1DRANGEQUERY}($J_{assoc}$(rc($v$)), $[y:y']$)\;
             $v \leftarrow$ lc($v$)\;
         }\Else{
             $v \leftarrow$ rc($v$)\;
@@ -79,7 +80,7 @@ $v_{split} \leftarrow$ FINDSPLITNODE($J, x, x'$)\;
 \end{algorithm}
 
 \subsection{Complessità}
-Per trovare i sottoalberi canonici che contengono i punti le cui $x \in [x;x']$ viene richiesto tempo $O(\log n)$, per ogni sottoalbero canonico $v$ tramite l'albero secondario associato a $v$ vengono trovati i punti le cui $y \in [y;y']$ in tempo $O(\log n + k_v)$, sommando questo tempo su tutti i sottoalberi canonici il costo totale risulta pari a $O(log^2 (n) + k)$. Il tempo di query può essere migliorato, riducendolo a $O(log n + k)$, grazie ad una tecnica chiamata \textit{fractional cascading}, si veda sezione \ref{sec:fractional-cascading}. 
+Per trovare i sottoalberi canonici che contengono i punti le cui $x \in [x;x']$ viene richiesto tempo $O(\log n)$, per ogni sottoalbero canonico $v$ tramite l'albero secondario associato a $v$ vengono trovati i punti le cui $y \in [y;y']$ in tempo $O(\log n + k_v)$, sommando questo tempo su tutti i sottoalberi canonici il costo totale risulta pari a $O(\log^2 (n) + k)$. Il tempo di query può essere migliorato, riducendolo a $O(\log n + k)$, grazie ad una tecnica chiamata \textit{fractional cascading}, si veda sezione \ref{sec:fractional-cascading}. 
 
 \section{Range Tree in Dimensioni Maggiori}
 Anche il range tree, come il kd-tree si presta bene ad una sua estensione in dimensioni maggiori, nel dettaglio dato un insieme di punti $P$ in uno spazio $d-dimensionale$ è possibile costruire un albero binario di ricerca basandosi sulla prima coordinata, successivamente per ognuno dei nodi $v$ viene associata una struttura $J_{assoc}(v)$, la quale sarà un range tree di dimensione $d-1$. Il processo procede costruendo ricorsivamente gli altri alberi associati, esso termina quando i punti sono confinati ad una singola dimensione.
@@ -95,9 +96,9 @@ Anche il range tree, come il kd-tree si presta bene ad una sua estensione in dim
 
 %Anche qui capire se mantenerlo oppure no
 \begin{itemize}
-    \item Spazio $\rightarrow$ $O(n log^{d-1} n)$
-    \item Tempo di costruzione $\rightarrow$ $O(n log^{d-1} n)$
-    \item Tempo di query $\rightarrow$ $O(log^d n + k)$, che può essere migliorato a $O(log^{d-1} n + k)$ con fractional cascading.
+    \item Spazio $\rightarrow$ $O(n \log^{d-1} n)$
+    \item Tempo di costruzione $\rightarrow$ $O(n \log^{d-1} n)$
+    \item Tempo di query $\rightarrow$ $O(\log^d n + k)$, che può essere migliorato a $O(\log^{d-1} n + k)$ con fractional cascading.
 \end{itemize}
 
 \subsection{Complessità di Costruzione}
@@ -130,8 +131,6 @@ Con il fractional cascading è possibile risolvere le query in un range tree in 
 \noindent Notiamo che $P(lc(v))$ e $P(rc(v))$ sono sottoinsiemi di $P(v)$ e li salviamo in un array anziche in un albero binario per sfruttare quanto detto prima. Inoltre $A(v)$ salva sia un puntatore a $A(lc(v))$ che a $A(rc(v))$.
 % tali che in A[i](v) punta a A(lc(v)) alla posizione j in cui A[j](lc(v)) è il più piccolo elemento maggiore o uguale ad A[i](v) 
 
-      
-
 \subsection{Algoritmo per il Range Query}
-Cerchiamo $[x:x']$ nell'albero principale travando $O(log n)$ nodi come in un range tree. 
-Cerchiamo in $A(v_{split})$ la coordinata y più piccola che è $\ge y$, in $O(logn)$ con il binary search. Prendendo $v$ uno dei nodi selezionati riportiamo i punti le cui $y\in[y:y']$, seguiamo poi con i puntatori in tempo lineare verso i figli, riportiamo quindi i punti in tempo $O(1 + k_v)$. Il tempo totale di query è $O(log n + k)$.
+Cerchiamo $[x:x']$ nell'albero principale travando $O(\log n)$ nodi come in un range tree. 
+Cerchiamo in $A(v_{split})$ la coordinata y più piccola che è $\ge y$, in $O(logn)$ con il binary search. Prendendo $v$ uno dei nodi selezionati riportiamo i punti le cui $y\in[y:y']$, seguiamo poi con i puntatori in tempo lineare verso i figli, riportiamo quindi i punti in tempo $O(1 + k_v)$. Il tempo totale di query è $O(\log n + k)$.   

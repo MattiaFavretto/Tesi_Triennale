@@ -1,6 +1,14 @@
 \chapter{Kd-Trees}
 Estendiamo il concetto di \textit{orthogonal range query} ad uno spazio bidimensionale, in questo spazio cerchiamo punti in un intervallo $[x:x'] \times [y:y']$, questa operazione può essere vista come la composizione di due query unidimensioni, una sulle x e una sulle y. Una prima struttura utile per rispondere a questa esigenza è il kd-tree, che in uno spazio bidimensionale viene denominato 2-dimensional kd-tree. In esso dividiamo l'insieme di punti $P$ con linee verticali in presenza di nodi con profondità pari e con linee orizzontali in presenza di nodi con profondità dispari, cominciando dalla radice (in cui dividiamo con una linea verticale) e terminando quando arriviamo ad insiemi contenenti un solo valore. Definiamo $P_{left}$ il sottoinsieme di punti  minori o uguali al valore di split e $P_{right}$ il sottoinsieme di punti maggiori del valore di split. Questo viene definito come l'$\lceil n/2 \rceil$-esimo numero più piccolo, esso appartiene al sottoalbero sinistro. Queste scelte garantiscono che l'algoritmo di costruzione termini, in particolare nel caso critico di un insieme contenente due soli punti viene garantita la loro divisione in due insiemi contenenti un punto ciascuno. In figura \ref{fig:2_1} si può notare come l'insieme di punti (che può essere anche visto come un piano), venga diviso verticalmente con la linea $l_1$ in due sottoinsiemi, ognuno dei quali viene diviso orizzontalmente con le linee $l_2$ e $l_3$. Da notare che la presenza di molti punti sulle linee di split è dovuto al fatto che il valore di split è sempre definito come uno dei punti. 
 
+\subsection{Caratteristiche}
+\begin{itemize}
+\item Utilizzo Spaziale $\rightarrow$ $O(n)$
+\item Tempo di Costruzione $\rightarrow$ $O(n \log n)$
+\item Tempo di Orthogonal Range Query $\rightarrow$ $O(\sqrt{n}+k)$
+\item Tempo di Nearest Neighbour Search $\rightarrow$ $O(\log n)$
+\end{itemize}
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1\textwidth, height=0.5\textwidth]{img/2_1}
@@ -9,13 +17,13 @@ Estendiamo il concetto di \textit{orthogonal range query} ad uno spazio bidimens
 \end{figure}
 
 \section{Costruzione}
-La costruzione di un kd-tree può avvenire in maniera ricorsiva con la subroutine BUILDKDTREE, alla cui prima chiamata viene passato $P$, l'insieme di tutti i punti, e $0$ che rappresenta la profondità della radice. 
+La costruzione di un kd-tree può avvenire in maniera ricorsiva con la subroutine \texttt{BUILDKDTREE}, alla cui prima chiamata viene passato $P$, l'insieme di tutti i punti, e $0$ che rappresenta la profondità della radice. 
 
 \noindent\textit{Input:} Un set di punti $P$ e la profondità corrente $depth$ \\
 \noindent\textit{Output:} La radice di un kd-tree che contiene i punti di $P$
 \\
 \begin{algorithm}[H]
-\caption{BUILDKDTREE}
+\caption{\texttt{BUILDKDTREE}}
 \label{algo:buildkdtree}
 \eIf{$P$ contains only one point}{
     \Return{a leaf storing this point}\;
@@ -29,22 +37,16 @@ La costruzione di un kd-tree può avvenire in maniera ricorsiva con la subroutin
         $P_{left} \leftarrow$ points below $l$\;
         $P_{right} \leftarrow$ points above $l$\;
     }
-    $v_{left} \leftarrow$ BUILDKDTREE($P_{left},depth+1$)\;
-    $v_{right} \leftarrow$ BUILDKDTREE($P_{right},depth+1$)\;
+    $v_{left} \leftarrow$ \texttt{BUILDKDTREE}($P_{left},depth+1$)\;
+    $v_{right} \leftarrow$ \texttt{BUILDKDTREE}($P_{right},depth+1$)\;
     Create node $v$ storing $l$\;
     Make $v_{left}$ the left child of $v$ and $v_{right}$ the right child of $v$\;
     \Return{$v$}\;
 }
 \end{algorithm}
-%HA SENSO MANTENERLO 
-\begin{itemize}
-\item Spazio $\rightarrow$ $O(n)$
-\item Tempo di costruzione $\rightarrow$ $O(n logn)$
-\item Tempo di query $\rightarrow$ $O(\sqrt{n}+k)$
-\end{itemize}
 
 \subsection{Complessità}
-Il passo più costoso della costruzione è trovare il valore di split, questo compito può essere svolto in tempo lineare. Si è potuto notare che un sorting delle coordinate $x$ e $y$ permette di utilizzare algoritmi meno complessi nonostante impieghino sempre un tempo lineare per quest ricerca. Alla subroutine BUILDKDTREE vengono quindi fornite due sequenze ordinate in $x$ e $y$. Il costo a livello temporale per la costruzione dell'albero risulta:
+Il passo più costoso della costruzione è trovare il valore di split, questo compito può essere svolto in tempo lineare. Si è potuto notare che un sorting delle coordinate $x$ e $y$ permette di utilizzare algoritmi meno complessi nonostante impieghino sempre un tempo lineare per quest ricerca. Alla subroutine \texttt{BUILDKDTREE} vengono quindi fornite due sequenze ordinate in $x$ e $y$. Il costo a livello temporale per la costruzione dell'albero risulta:
 \begin{equation}
     \begin{cases}
         O(1) & \text{if } n=1\\
@@ -85,13 +87,13 @@ In figura \ref{fig:2_3} è mostrato l'utilizzo dell'algoritmo di ricerca per rip
     Report the point stored at $v$ if it is in $R$\;
 }{
     \eIf{$region(lc(v))$ is fully contained in $R$}{
-        REPORTSUBTREE(lc($v$))\;
+        \texttt{REPORTSUBTREE}(lc($v$))\;
     }{\eIf{$region(lc(v))$ intersects $R$}{
         SEARCHKDTREE(lc($v$), $R$)\;
     }{}
     }
     \eIf{$region(rc(v))$ is fully contained in $R$}{
-        REPORTSUBTREE(rc($v$))\;
+        \texttt{REPORTSUBTREE}(rc($v$))\;
     }{\eIf{$region(rc(v))$ intersects $R$}{
         SEARCHKDTREE(rc($v$), $R$)\;
     }{}
@@ -102,7 +104,7 @@ In figura \ref{fig:2_3} è mostrato l'utilizzo dell'algoritmo di ricerca per rip
 \noindent L'algoritmo verifica se $region(rc(v))$ oppure $region(lc(v))$ sono completamente contenute nel range di query $R$ o se lo intersecano, è perciò necessario calcolare le regioni associate a ciascun nodo, il che può essere fatto calcolando $region(v)$ per ciascun nodo $v$ e conservando in esso questa informazione, oppure mantenendo solo l'indicazione della regione corrente associata ad un nodo $v$ e calcolando $region(lc(v))$ e $region(rc(v))$ tramite l'intersezione di $region(v)$ con $l^{left}$ o $l^{right}$, che rappresentano i due sottopiani in cui lo spazio viene diviso dalla linea di split $l$, verticale o orizzontale, del nodo $v$. Nell'ipotesi di questa seconda soluzione l'algoritmo sopra rappresentato deve ricevere come parametro di input $region(v)$, che rappresenta la regione associata al nodo $v$, essa infatti non corrisponde all'intero piano se $v$ non è la radice dell'albero. 
 
 \subsection{Complessità}
-La subroutine REPORTSUBTREE richiede $O(k)$ tempo, con $k$ il numero di punti da riportare, il numero di nodi che intersecano una regione ma non ne sono completamente contenuti può essere calcolato tramite la seguente ricorrenza, dove $Q(n)$ è il numero di regioni in un kd-tree con $n$ punti in cui la radice contiene una una linea verticale, che rappresentano il bordo destro e sinistro del rettangolo di query (il caso di linea orizzontale è analogo):
+La subroutine \texttt{REPORTSUBTREE} richiede $O(k)$ tempo, con $k$ il numero di punti da riportare, il numero di nodi che intersecano una regione ma non ne sono completamente contenuti può essere calcolato tramite la seguente ricorrenza, dove $Q(n)$ è il numero di regioni in un kd-tree con $n$ punti in cui la radice contiene una una linea verticale, che rappresentano il bordo destro e sinistro del rettangolo di query (il caso di linea orizzontale è analogo):
 \begin{equation}
     Q(n) = \begin{cases}
         O(1) & \text{if } n=1\\

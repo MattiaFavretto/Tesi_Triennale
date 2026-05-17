@@ -7,6 +7,17 @@ Stefan Berchtold, Daniel~A. Keim, and Hans-Peter Kriegel.
   Large Data Bases}, VLDB '96, page 28–39, San Francisco, CA, USA, 1996.
   Morgan Kaufmann Publishers Inc.
 
+\bibitem{Chazelle}
+Bernard Chazelle.
+\newblock Filtering search: A new approach to query-answering.
+\newblock In {\em 24th Annual Symposium on Foundations of Computer Science
+  (sfcs 1983)}, pages 122--132, 1983.
+
+\bibitem{de2008computational}
+M.~de~Berg, O.~Cheong, M.~van Kreveld, and M.~Overmars.
+\newblock {\em Computational Geometry: Algorithms and Applications}.
+\newblock Computer Science. Springer Berlin Heidelberg, 2008.
+
 \bibitem{kd_tree_finding}
 Jerome~H. Friedman, Jon~Louis Bentley, and Raphael~Ari Finkel.
 \newblock An algorithm for finding best matches in logarithmic expected time.
@@ -23,5 +34,10 @@ D.~T. Lee and C.~K. Wong.
 \newblock Worst-case analysis for region and partial region searches in
   multidimensional binary search trees and balanced quad trees.
 \newblock {\em Acta Inf.}, 9(1):23–29, March 1977.
+
+\bibitem{DODS}
+Mark~H. Overmars.
+\newblock The design of dynamic data structures.
+\newblock In {\em Lecture Notes in Computer Science}, 1987.
 
 \end{thebibliography}

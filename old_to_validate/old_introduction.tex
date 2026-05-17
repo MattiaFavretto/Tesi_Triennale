@@ -36,7 +36,7 @@ Per riportare tutti i punti contenuti nel range $[x:x']$, cerchiamo gli estremi 
     \caption{Ricerca unidimensionale}
 \end{figure}
 
-La ricerca delle foglie viene effettuata in un sottoalbero con radice in $v_{split}$, dove $v_{split}$ rappresenta il nodo in cui percorso di ricerca di $x$ e $x'$ si divide. Questo nodo viene individuato mediante la subroutine FINDSPLITNODE e poi la ricerca prosegue come segue:
+La ricerca delle foglie viene effettuata in un sottoalbero con radice in $v_{split}$, dove $v_{split}$ rappresenta il nodo in cui percorso di ricerca di $x$ e $x'$ si divide. Questo nodo viene individuato mediante la subroutine \texttt{FINDSPLITNODE} e poi la ricerca prosegue come segue:
 \begin{enumerate}
     \item Seguiamo il percorso di ricerca da $v_{split}$ verso $x$: quando il percorso va a sinistra, riportiamo le foglie nel sottoalbero destro
     \item Seguiamo il percorso di ricerca da $v_{split}$ verso $x'$: quando il percorso va a destra, riportiamo le foglie nel sottoalbero sinistro
@@ -44,13 +44,13 @@ La ricerca delle foglie viene effettuata in un sottoalbero con radice in $v_{spl
 \end{enumerate}
 
 % inserirla nel glossario
-\textbf{Nota:} Per riportare le foglie di un sottoalbero si usa una subroutine REPORTSUBTREE($v$) che richiede tempo $O(k)$, dove $k$ è il numero di foglie riportate, questo in quanto il numero di nodi interni è minore rispetto al numero di foglie.
+\textbf{Nota:} Per riportare le foglie di un sottoalbero si usa una subroutine \texttt{REPORTSUBTREE}($v$) che richiede tempo $O(k)$, dove $k$ è il numero di foglie riportate, questo in quanto il numero di nodi interni è minore rispetto al numero di foglie.
 
 \noindent\textit{Input:} Un albero $J$ e due valori $x$ e $x'$ con $x \le x'$
 
 \noindent\textit{Output:} Il nodo $v$ in cui il percorso di ricerca di $x$ e $x'$ si divide oppure la foglia in cui entrambi i percorsi terminano
 \begin{algorithm}[H]
-\caption{FINDSPLITNODE}
+\caption{\texttt{FINDSPLITNODE}}
 \label{algo:findsplitnode}
 $v \leftarrow$ root($J$)\;
 \While{$v$ is not a leaf and $(x' \le x_v$ or $x > x_v)$}{
@@ -69,7 +69,7 @@ $v \leftarrow$ root($J$)\;
 \begin{algorithm}[H]
 \caption{1DRANGEQUERY}
 \label{algo:1drangequery}
-$v_{split} \leftarrow$ FINDSPLITNODE($J,x,x'$)\;
+$v_{split} \leftarrow$ \texttt{FINDSPLITNODE}($J,x,x'$)\;
 \eIf{$v_{split}$ is a leaf}{
     Check if the point in $v_{split}$ must be reported\;
 }{
@@ -77,7 +77,7 @@ $v_{split} \leftarrow$ FINDSPLITNODE($J,x,x'$)\;
     $v \leftarrow$ lc($v_{split}$)\;
     \While{$v$ is not a leaf}{
         \If{$x \le x_v$}{
-            REPORTSUBTREE(rc($v$))\;
+            \texttt{REPORTSUBTREE}(rc($v$))\;
             $v \leftarrow$ lc($v$)\;
         }\Else{
             $v \leftarrow$ rc($v$)\;
@@ -93,13 +93,13 @@ $v_{split} \leftarrow$ FINDSPLITNODE($J,x,x'$)\;
 Per dimostrare la correttezza dell'algoritmo, dobbiamo dimostrare due proprietà:
 
 \begin{enumerate}
-    \item Ogni punto $p$ riportato sta nell'intervallo $[x:x']$, questo accade attraverso una chiamata a REPORTSUBTREE o attraverso una verifica diretta.
+    \item Ogni punto $p$ riportato sta nell'intervallo $[x:x']$, questo accade attraverso una chiamata a \texttt{REPORTSUBTREE} o attraverso una verifica diretta.
     \begin{itemize}
         \item Se $p$ è contenututo in una foglia in cui il percorso di ricerca verso $x$ o $x'$ termina, allora $p$ è stato verificato direttamente 
-        \item Se $p$ è riportato con una chiamata a REPORTSUBTREE possiamo assumere che questa chiamata sia stata effettuata in un nodo $v$ il quale si trova nel percorso di ricerca verso $x$, per cui REPORTSUBTREE deve essere stata chiamata su $rc(v)$, figlio destro di $v$. 
+        \item Se $p$ è riportato con una chiamata a \texttt{REPORTSUBTREE} possiamo assumere che questa chiamata sia stata effettuata in un nodo $v$ il quale si trova nel percorso di ricerca verso $x$, per cui \texttt{REPORTSUBTREE} deve essere stata chiamata su $rc(v)$, figlio destro di $v$. 
         \\
         Dato che $v$ si trova nel sottoalbero sinistro di $v_{split}$, $p \le x_{v_{split}}$ e quindi $p < x'$.
-        \\ Inoltre il percorso di ricerca verso $x$ in corrispondenza del nodo $v$ è andato a sinistra (abbiamo infatti chiamato REPORTSUBTREE sul $rc$), $x \le p$, per cui $p \ge x$.  
+        \\ Inoltre il percorso di ricerca verso $x$ in corrispondenza del nodo $v$ è andato a sinistra (abbiamo infatti chiamato \texttt{REPORTSUBTREE} sul $rc$), $x \le p$, per cui $p \ge x$.  
         
         Grazie ai due punti precedenti possiamo concludere che $p \in [x;x']$.
     \end{itemize}
@@ -109,8 +109,8 @@ Per dimostrare la correttezza dell'algoritmo, dobbiamo dimostrare due proprietà
     \\
     \textbf{Tesi:} $v = \mu$
     \\
-    \textbf{Dimostrazione:} Per assurdo assumiamo $v \ne \mu$, per cui non può essere visitato con una chiamata a REPORTSUBTREE (altrimenti tutte le foglie di $v$, inclusa $\mu$, sarebbero visitate), $v$ deve essere stato visitato durante il percorso di ricerca verso $x$, $x'$ o entrambi. 
-    \\ Consideriamo il caso in cui $v$ sia stato visitato nel percorso di ricerca verso $x$, gli altri casi sono analoghi. In questa condizione $\mu$ deve appartenere al sottoalbero sinistro di $v$ e il percorso di ricerca deve andare a destra (se andasse a sinistra visiterebbe $\mu$), allora $p<x$, il che contraddice l'ipotesi. Notiamo che se invece $\mu$ appartenesse al sottoalbero destro di $v$ e il percorso di ricerca procedesse a sinistra di $v$ la foglia $\mu$ sarebbe riportata con REPORTSUBTREE che contradirrebbe comunque la nostra ipotesi. Questo conferma che $v = \mu$. 
+    \textbf{Dimostrazione:} Per assurdo assumiamo $v \ne \mu$, per cui non può essere visitato con una chiamata a \texttt{REPORTSUBTREE} (altrimenti tutte le foglie di $v$, inclusa $\mu$, sarebbero visitate), $v$ deve essere stato visitato durante il percorso di ricerca verso $x$, $x'$ o entrambi. 
+    \\ Consideriamo il caso in cui $v$ sia stato visitato nel percorso di ricerca verso $x$, gli altri casi sono analoghi. In questa condizione $\mu$ deve appartenere al sottoalbero sinistro di $v$ e il percorso di ricerca deve andare a destra (se andasse a sinistra visiterebbe $\mu$), allora $p<x$, il che contraddice l'ipotesi. Notiamo che se invece $\mu$ appartenesse al sottoalbero destro di $v$ e il percorso di ricerca procedesse a sinistra di $v$ la foglia $\mu$ sarebbe riportata con \texttt{REPORTSUBTREE} che contradirrebbe comunque la nostra ipotesi. Questo conferma che $v = \mu$. 
 \end{enumerate}
 
 \subsection{Complessità}
@@ -119,5 +119,5 @@ Un albero binario bilanciato occupa $O(n)$ spazio e può essere costruito in $O(
 
 \begin{itemize}
     \item Caso peggiore $O(n)$: accade quando tutti i punti si trovano nel range di query
-    \item Caso medio $O(\log n + k)$: l'invocazione di REPORTSUBTREE avviene $O(\log n)$ volte, una per livello del percorso di ricerca verso $x$ e $x'$. In ognuno dei nodi il costo è $O(1)$ per verificare in quale direzione deve procedere la ricerca e invocare la subroutine REPORTSUBTREE. Nel complessivo $\sum_{i \ \in \ percorso \  x } O(1 + k_v) = O(\log n + k)$, dove $k_v$ è il numero di punti riportati da REPORTSUBTREE in corrispondenza del nodo $v$.
+    \item Caso medio $O(\log n + k)$: l'invocazione di \texttt{REPORTSUBTREE} avviene $O(\log n)$ volte, una per livello del percorso di ricerca verso $x$ e $x'$. In ognuno dei nodi il costo è $O(1)$ per verificare in quale direzione deve procedere la ricerca e invocare la subroutine \texttt{REPORTSUBTREE}. Nel complessivo $\sum_{i \ \in \ percorso \  x } O(1 + k_v) = O(\log n + k)$, dove $k_v$ è il numero di punti riportati da \texttt{REPORTSUBTREE} in corrispondenza del nodo $v$.
 \end{itemize}

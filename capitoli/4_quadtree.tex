@@ -1,5 +1,5 @@
 \chapter{Quadtree}
-Un quadtree è un albero in cui ogni nodo interno ha quattro figli, lo spazio viene quindi diviso in quattro quadranti che prendono il loro nome dai punti cardinali: NE,NW,SE,SW. A ciascun nodo $v$ dell'albero è associato un set di punti $P_v$ e un quadrato $\sigma:=[x_{\sigma}:x_{\sigma}'] \times [y_{\sigma}:y_{\sigma}']$, il quale può essere salvato all'interno di ogni nodo oppure può essere salvato solamente nella radice e poi calcolato a mano a mano che percorriamo l'albero.  
+Un quadtree è un albero in cui ogni nodo interno ha quattro figli, lo spazio viene quindi diviso in quattro quadranti che prendono il loro nome dai punti cardinali: NE,NW,SE,SW. A ciascun nodo $v$ dell'albero è associato un set di punti $P_v$ e un quadrato $\sigma:=[x_{\sigma}:x_{\sigma}'] \times [y_{\sigma}:y_{\sigma}']$, il quale può essere salvato all'interno di ogni nodo oppure può essere salvato solamente nella radice e poi calcolato a mano a mano che percorriamo l'albero.
 
 \begin{figure}[htbp]
 \centering
@@ -7,11 +7,12 @@ Un quadtree è un albero in cui ogni nodo interno ha quattro figli, lo spazio vi
 \caption{Esempio di quadtree}
 \end{figure}
 
-% capire se lasciarlo 
+\subsection{Caratteristiche}
 \begin{itemize}
-\item Spazio $\rightarrow$ $O(n)$
-\item Tempo di costruzione $\rightarrow$ $O((d+1)n)$
-\item Tempo di query neighbor $\rightarrow$ $O(d+1)$ 
+\item Utilizzo Spaziale $\rightarrow$ $O(n)$
+\item Tempo di Costruzione $\rightarrow$ $O((d+1)n)$
+\item Tempo di Orthogonal Range Query $\rightarrow$ $O(n^{1-1/d})$
+\item Tempo di Neighbour Finding $\rightarrow$ $O(d+1)$ 
 \end{itemize}
 
 \noindent In figura \ref{fig:4_2} sono rappresentate le componenti principali di un nodo interno $v$. In particolare gli \textit{angoli} indicano i vertici del quadrato $\sigma_v$, i \textit{lati del quadrato} indicano le linee che uniscono due angoli consecutivi del quadrato e i \textit{bordi} indicano le suddivisioni presenti sul lato di un quadrato, infatti un lato può contenere uno o più bordi. Sulle base dei bordi è possibile definire se due quadrati sono adiacenti, questo accade se ne condividono uno.
@@ -43,7 +44,7 @@ La costruzione di un quadtree avviene ricorsivamente, dividendo lo spazio in qua
 \end{aligned}
 \end{equation} 
 Coerentemente con la scelta delle quattro regioni indicate sopra si può notare come la linea di split verticale $x_{mid}$ appartenga ai quadranti di sinistra e la linea di split  orizzontale $y_{mid}$ appartenga ai quadranti inferiori. È importante notare che il quadrato contenuto nella radice può essere fornito come parametro di input oppure può venir calcolato come il minimo quadrato che possa contenere i punti di $P$, dato $n$ il numero di punti di $P$ questo avviene in tempo lineare, $O(n)$, calcolando le coordinate estreme di $x$ e $y$.  
-Un elemento fondamentale per comprendere la struttura che si viene a creare è la profondità, questa non può essere espressa in termini di numero di nodi, ma come distanza tra i punti e dimensione del quadrato iniziale. Definiamo $s$ come la dimensione del lato del quadrato iniziale, quello relativo alla radice del quadtree, e con $c$ la distanza minima tra due punti di $P$. Grazie a queste proprietà la profondità di un quadtree si può dimostrare essere al massimo $(log(\frac{s}{c}))+\frac{3}{2}$. Per poter dimostrare l'affermazione precedente è necessario notare che la lunghezza del lato di un nodo a profondità $i$ è $\frac{s}{2^i}$, come è possibile vedere in \ref{fig:4_4}, per cui la distanza massima tra due punti in un nodo a profondità $i$ è $\frac{\sqrt{2}s}{2^i}$. L'espressione precedente rappresenta la diagonale del quadrato associato a quel nodo, infatti essata è data da $l \cdot \sqrt{2}$, con $l$ la lunghezza del lato del quadrato. Sapendo che un nodo interno ha almeno due punti al suo interno (sennò sarebbe una foglia), vale che ${\sqrt{2}s}{2^i} \ge c$, per cui la distanza di questi due punti è minore o uguale alla diagonale del quadrato che li contiene. Esplicitando $i$ otteniamo $i \le \log{\frac{s \sqrt{2}}{c}} = \log(\frac{s}{c}) + \frac{1}{2}$, e notando che la profondità di un quadtree è $1$ + la massima profondità di un nodo interno si ottiene che $d \le \log(\frac{s}{c}) + \frac{1}{2} + 1 = \log(\frac{s}{c}) + \frac{3}{2}$. 
+Un elemento fondamentale per comprendere la struttura che si viene a creare è la profondità, questa non può essere espressa in termini di numero di nodi, ma come distanza tra i punti e dimensione del quadrato iniziale. Definiamo $s$ come la dimensione del lato del quadrato iniziale, quello relativo alla radice del quadtree, e con $c$ la distanza minima tra due punti di $P$. Grazie a queste proprietà la profondità di un quadtree si può dimostrare essere al massimo $(\log(\frac{s}{c}))+\frac{3}{2}$. Per poter dimostrare l'affermazione precedente è necessario notare che la lunghezza del lato di un nodo a profondità $i$ è $\frac{s}{2^i}$, come è possibile vedere in \ref{fig:4_4}, per cui la distanza massima tra due punti in un nodo a profondità $i$ è $\frac{\sqrt{2}s}{2^i}$. L'espressione precedente rappresenta la diagonale del quadrato associato a quel nodo, infatti essata è data da $l \cdot \sqrt{2}$, con $l$ la lunghezza del lato del quadrato. Sapendo che un nodo interno ha almeno due punti al suo interno (sennò sarebbe una foglia), vale che ${\sqrt{2}s}{2^i} \ge c$, per cui la distanza di questi due punti è minore o uguale alla diagonale del quadrato che li contiene. Esplicitando $i$ otteniamo $i \le \log{\frac{s \sqrt{2}}{c}} = \log(\frac{s}{c}) + \frac{1}{2}$, e notando che la profondità di un quadtree è $1$ + la massima profondità di un nodo interno si ottiene che $d \le \log(\frac{s}{c}) + \frac{1}{2} + 1 = \log(\frac{s}{c}) + \frac{3}{2}$. 
 
 \begin{figure}[htbp]
     \centering
