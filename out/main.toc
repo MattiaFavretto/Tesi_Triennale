@@ -31,27 +31,27 @@
 \contentsline {chapter}{\numberline {4}Quadtree}{20}{chapter.4}%
 \contentsline {subsection}{\numberline {4.0.1}Caratteristiche}{20}{subsection.4.0.1}%
 \contentsline {section}{\numberline {4.1}Costruzione}{21}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Complessità}{23}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.1}Profondità}{22}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Complessità}{22}{subsection.4.1.2}%
 \contentsline {section}{\numberline {4.2}Range Query}{23}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Neighbour Finding}{23}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Balanciamento dei Quadtree}{25}{section.4.4}%
+\contentsline {section}{\numberline {4.4}Bilanciamento dei Quadtree}{25}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Complessità}{27}{subsection.4.4.1}%
 \contentsline {chapter}{\numberline {5}R-tree e R*-tree}{28}{chapter.5}%
 \contentsline {section}{\numberline {5.1}R-Tree}{28}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Ricerca}{30}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.1}Ricerca}{29}{subsection.5.1.1}%
 \contentsline {subsection}{\numberline {5.1.2}Inserimento}{30}{subsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.1.3}Calcolo dell'Area Minima nello Split}{31}{subsection.5.1.3}%
-\contentsline {subsection}{\numberline {5.1.4}Rimozione di un Elemento}{31}{subsection.5.1.4}%
-\contentsline {subsection}{\numberline {5.1.5}Precisazioni}{31}{subsection.5.1.5}%
-\contentsline {section}{\numberline {5.2}R*-tree}{32}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Critiche agli R-Tree}{33}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Inserimento}{33}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Splitting}{34}{subsection.5.2.3}%
-\contentsline {subsection}{\numberline {5.2.4}Reinserimento}{34}{subsection.5.2.4}%
-\contentsline {subsection}{\numberline {5.2.5}Conclusioni}{35}{subsection.5.2.5}%
-\contentsline {section}{\numberline {5.3}Approfondimento}{35}{section.5.3}%
-\contentsline {chapter}{\numberline {6}Confronti fra Strutture}{36}{chapter.6}%
-\contentsline {subsection}{\numberline {6.0.1}Quadtree}{36}{subsection.6.0.1}%
-\contentsline {subsection}{\numberline {6.0.2}2-D Range Query}{36}{subsection.6.0.2}%
-\contentsline {subsection}{\numberline {6.0.3}Nearest Neighbour}{36}{subsection.6.0.3}%
+\contentsline {subsection}{\numberline {5.1.3}Rimozione di un Elemento}{31}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Precisazioni}{31}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}R*-tree}{31}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Critiche agli R-Tree}{32}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Inserimento}{32}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Splitting}{33}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Reinserimento}{33}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Conclusioni}{34}{subsection.5.2.5}%
+\contentsline {section}{\numberline {5.3}Approfondimento}{34}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Confronti fra Strutture}{35}{chapter.6}%
+\contentsline {subsection}{\numberline {6.0.1}Quadtree}{35}{subsection.6.0.1}%
+\contentsline {subsection}{\numberline {6.0.2}Range Tree}{35}{subsection.6.0.2}%
+\contentsline {subsection}{\numberline {6.0.3}Kd-tree}{35}{subsection.6.0.3}%
 \contentsline {subsection}{\numberline {6.0.4}R-Tree}{36}{subsection.6.0.4}%

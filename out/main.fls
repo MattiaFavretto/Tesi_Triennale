@@ -377,6 +377,8 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ectt1200.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx0800.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm0800.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm0600.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm
 INPUT ./capitoli/2_kd_tree.tex
 INPUT ./capitoli/2_kd_tree.tex
@@ -388,8 +390,6 @@ INPUT ./img/2_1.png
 INPUT ./img/2_1.png
 INPUT ./img/2_1.png
 INPUT ./img/2_1.png
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm0800.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm0600.tfm
 INPUT ./img/2_2.png
 INPUT ./img/2_2.png
 INPUT ./img/2_2.png
@@ -500,8 +500,8 @@ INPUT out/main.out
 INPUT out/main.out
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk
-INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk
+INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0800.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk
 INPUT /home/mattia/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk
