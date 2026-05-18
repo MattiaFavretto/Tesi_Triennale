@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.9)  18 MAY 2026 12:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.9)  18 MAY 2026 12:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -905,7 +905,7 @@ Capitolo 2.
 File: img/2_1.png Graphic file (type png)
 <use img/2_1.png>
 Package pdftex.def Info: img/2_1.png  used on input line 6.
-(pdftex.def)             Requested size: 455.24121pt x 227.62816pt.
+(pdftex.def)             Requested size: 318.6675pt x 172.99998pt.
 [6
 
 
@@ -932,7 +932,7 @@ Package pdftex.def Info: img/2_3.png  used on input line 84.
 File: img/2_4.jpeg Graphic file (type jpg)
 <use img/2_4.jpeg>
 Package pdftex.def Info: img/2_4.jpeg  used on input line 127.
-(pdftex.def)             Requested size: 273.13615pt x 113.79897pt.
+(pdftex.def)             Requested size: 227.6215pt x 113.79897pt.
  [11 <./img/2_4.jpeg>]) [12]
 \openout2 = `capitoli/3_range_tree.aux'.
 
@@ -1001,7 +1001,7 @@ Package pdftex.def Info: img/4_4.png  used on input line 62.
 File: img/4_5.png Graphic file (type png)
 <use img/4_5.png>
 Package pdftex.def Info: img/4_5.png  used on input line 78.
-(pdftex.def)             Requested size: 273.1497pt x 136.57951pt.
+(pdftex.def)             Requested size: 204.86098pt x 136.57951pt.
  [24 <./img/4_5.png>]
 <img/4_6.png, id=616, 474.573pt x 308.352pt>
 File: img/4_6.png Graphic file (type png)
@@ -1130,7 +1130,7 @@ msfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 sy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
 >
-Output written on out/main.pdf (41 pages, 1080324 bytes).
+Output written on out/main.pdf (41 pages, 1080338 bytes).
 PDF statistics:
  1314 PDF objects out of 1440 (max. 8388607)
  282 named destinations out of 1000 (max. 500000)

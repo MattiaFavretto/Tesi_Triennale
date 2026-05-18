@@ -3,7 +3,7 @@
 \subsection{Quadtree}
 Uno degli aspetti fondamentali che determina se la scelta del quadtree possa essere vantaggiosa è la distribuzione dei dati. Come visto precedentemente la divisione di un quadrato avviene considerando solamente i suoi estremi, non tiene quindi conto della distribuzione dei punti al suo interno. Questo può portare alla formazione di moltissimi quadrati non contenenti alcun punto, con conseguente spreco di spazio ed incremento della profondità. 
 
-Uno degli aspetti che invece spinge verso l'uso dei quadtree è che la divisione dello spazio basata unicamente sui quadrati permette di modificare i valori al suo interno in tempo basso a meno che non vengano modificati i punti più esterni, che determinano la dimensione dei quadrati più esterni. 
+\noindent Uno degli aspetti che invece spinge verso l'uso dei quadtree è che la divisione dello spazio basata unicamente sui quadrati permette di modificare i valori al suo interno in tempo basso a meno che non vengano modificati i punti più esterni, che determinano la dimensione dei quadrati più esterni. 
 
 \subsection{Range Tree}
 Grazie al lavoro di \textit{Chazelle} \cite{Chazelle} è possibile dimostrare che una variante del Range Tree è la struttura migliore per il range query in due dimensioni, inoltre lavori successivi dello stesso ricercatore dimostrano che si tratta di una struttura ottima. Il costo spaziale di $O (\frac{n \log n}{\log \log n })$ di questa struttura (nella sua versione più ottimizzata) è un compromesso che bisogna tenere in considerazione se si vuole ottenere un tempo di query di $O(\log n + k)$.

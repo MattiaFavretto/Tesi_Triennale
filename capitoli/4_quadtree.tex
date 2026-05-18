@@ -75,7 +75,7 @@ Un tipo di ricerca che può essere effettuata su un quadtree in maniera efficien
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\textwidth, height=0.3\textwidth]{img/4_5}
+    \includegraphics[width=0.45\textwidth, height=0.3\textwidth]{img/4_5}
     \caption{Ricerca del vicino in direzione nord di un nodo interno}
     \label{fig:4_5}
 \end{figure}
@@ -141,7 +141,7 @@ Insert all the leaves of $J$ into a linear list $L$\;
 \Return{$J$}\;
 \end{algorithm}
 
-Ci sono alcuni aspetti del codice \ref{algo:balancequadtree} che è necessario chiarire. In particolare è necessario verificare se un quadrato $\sigma(\mu)$ ha bisogno di essere diviso, questo significa verificare se $\sigma(\mu)$ è adiacente a un quadrato con lato di dimensione inferiore alla metà della dimensione del suo, se questa cosa è vera è necessario dividere $\sigma(\mu)$ per bilanciare l'albero. Questa verifica può essere fatta utilizzando l'algoritmo \texttt{NORTHNEIGHBOR} (se verifichiamo in direzione nord), questo restituisce un nodo a profondità uguale o minore di $\mu$, se quindi il nodo restituito ha dei figli adiacenti a $\sigma(\mu)$ che non sono foglie, allora sicuramente $\sigma(\mu)$ confina con un quadrato con lato di dimensione inferiore alla metà del suo.
+\noindent Ci sono alcuni aspetti del codice \ref{algo:balancequadtree} che è necessario chiarire. In particolare è necessario verificare se un quadrato $\sigma(\mu)$ ha bisogno di essere diviso, questo significa verificare se $\sigma(\mu)$ è adiacente a un quadrato con lato di dimensione inferiore alla metà della dimensione del suo, se questa cosa è vera è necessario dividere $\sigma(\mu)$ per bilanciare l'albero. Questa verifica può essere fatta utilizzando l'algoritmo \texttt{NORTHNEIGHBOR} (se verifichiamo in direzione nord), questo restituisce un nodo a profondità uguale o minore di $\mu$, se quindi il nodo restituito ha dei figli adiacenti a $\sigma(\mu)$ che non sono foglie, allora sicuramente $\sigma(\mu)$ confina con un quadrato con lato di dimensione inferiore alla metà del suo.
 
 \begin{figure}[htbp]
 \centering
