@@ -8,10 +8,11 @@ A level-1 auxiliary file: capitoli/4_quadtree.aux
 A level-1 auxiliary file: capitoli/5_r_tree.aux
 A level-1 auxiliary file: capitoli/6_confronti.aux
 The style file: plain.bst
+A level-1 auxiliary file: ringraziamenti.aux
 Database file #1: bibliografia.bib
 You've used 8 entries,
             2118 wiz_defined-function locations,
-            560 strings with 5734 characters,
+            561 strings with 5752 characters,
 and the built_in function-call counts, 3057 in all, are:
 = -- 301
 > -- 116

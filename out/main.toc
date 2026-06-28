@@ -55,3 +55,4 @@
 \contentsline {subsection}{\numberline {6.0.2}Range Tree}{35}{subsection.6.0.2}%
 \contentsline {subsection}{\numberline {6.0.3}Kd-tree}{35}{subsection.6.0.3}%
 \contentsline {subsection}{\numberline {6.0.4}R-Tree}{36}{subsection.6.0.4}%
+\contentsline {chapter}{Ringraziamenti}{38}{chapter*.26}%
