@@ -58,7 +58,7 @@ La costruzione di un kd-tree può avvenire in maniera ricorsiva utilizzando la s
 \subsection{Complessità}
 Il passo più costoso della costruzione è trovare il valore di split, questo compito può essere svolto in tempo lineare. Si è potuto notare che un sorting delle coordinate $x$ e $y$ permette di utilizzare algoritmi meno complessi nonostante impieghino sempre un tempo lineare per la ricerca. Alla subroutine \texttt{BUILDKDTREE} vengono quindi fornite due sequenze ordinate in $x$ e $y$. Il costo a livello temporale per la costruzione dell'albero risulta:
 \begin{equation}
-    \begin{cases}
+    T(n) = \begin{cases}
         O(1) & \text{if } n=1\\
         O(n) + 2T(\lceil n/2 \rceil) & \text{if } n>1
     \end{cases}

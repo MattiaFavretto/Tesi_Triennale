@@ -1,0 +1,9 @@
+# Fdb version 4
+["pdflatex"] 0 "presentazione.tex" "out/presentazione.pdf" "presentazione" 0 -1
+  "out/presentazione.aux" 0 -1 0 "pdflatex"
+  "presentazione.tex" 0 -1 0 ""
+  (generated)
+  "out/presentazione.aux"
+  "out/presentazione.log"
+  "out/presentazione.pdf"
+  (rewritten before read)

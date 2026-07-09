@@ -1,0 +1,8 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\beamer@sectionintoc {1}{Motivazione e Contesto}{3}{0}{1}
+\beamer@sectionintoc {2}{Kd-Tree}{3}{0}{2}
+\beamer@sectionintoc {3}{Range Tree}{3}{0}{3}
+\beamer@sectionintoc {4}{Quadtree}{3}{0}{4}
+\beamer@sectionintoc {5}{R-Tree e R*-Tree}{3}{0}{5}
+\beamer@sectionintoc {6}{Confronti e Conclusioni}{3}{0}{6}

@@ -1,0 +1,512 @@
+% ============================================================
+%  Presentazione di Tesi Triennale
+%  "Strutture dati per la gestione di dati spaziali"
+%  Favretto Mattia – 2101833
+%  Università degli Studi di Padova – A.A. 2025/2026
+% ============================================================
+
+\documentclass[
+    aspectratio=169,   % 16:9 — più moderno di 4:3
+    12pt
+]{beamer}
+
+% --- TEMA BASE ---
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% --- FONT ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+
+% --- MATEMATICA ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{array}
+% \usepackage{fontawesome5}  % rimosso: pacchetto non installato
+
+% ============================================================
+%  PALETTE COLORI  (teal/slate ispirato a IBM Carbon Design)
+% ============================================================
+\definecolor{primary}{HTML}{0F62FE}       % IBM Blue 60
+\definecolor{primaryDark}{HTML}{002D9C}   % IBM Blue 80
+\definecolor{accent}{HTML}{08BDBA}        % IBM Teal 40
+\definecolor{bg}{HTML}{F4F4F4}            % IBM Cool Gray 10
+\definecolor{textmain}{HTML}{161616}      % IBM Gray 100
+\definecolor{muted}{HTML}{6F6F6F}         % IBM Gray 60
+\definecolor{alert}{HTML}{FF832B}         % IBM Orange 40
+
+% --- Struttura Beamer ---
+\setbeamercolor{palette primary}{bg=primaryDark, fg=white}
+\setbeamercolor{palette secondary}{bg=primary, fg=white}
+\setbeamercolor{palette tertiary}{bg=accent, fg=white}
+\setbeamercolor{palette quaternary}{bg=primaryDark, fg=white}
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{title}{fg=white, bg=primaryDark}
+\setbeamercolor{frametitle}{fg=white, bg=primary}
+\setbeamercolor{block title}{bg=primary, fg=white}
+\setbeamercolor{block body}{bg=bg, fg=textmain}
+\setbeamercolor{block title alerted}{bg=alert, fg=white}
+\setbeamercolor{block body alerted}{bg=bg, fg=textmain}
+\setbeamercolor{block title example}{bg=accent, fg=white}
+\setbeamercolor{block body example}{bg=bg, fg=textmain}
+\setbeamercolor{itemize item}{fg=primary}
+\setbeamercolor{itemize subitem}{fg=accent}
+\setbeamercolor{enumerate item}{fg=primary}
+\setbeamercolor{footline}{fg=white, bg=primaryDark}
+
+% --- Font titoli ---
+\setbeamerfont{title}{size=\Large, series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+
+% --- Stile item ---
+\setbeamertemplate{itemize item}{\small$\triangleright$}
+\setbeamertemplate{itemize subitem}{\tiny$\bullet$}
+\setbeamertemplate{navigation symbols}{}  % rimuove i tasti di navigazione
+
+% --- Footline personalizzata ---
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.35\paperwidth, ht=2.5ex, dp=1.5ex, leftskip=2mm]{footline}
+      \footnotesize Favretto Mattia
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.40\paperwidth, ht=2.5ex, dp=1.5ex, center]{footline}
+      \footnotesize Strutture dati per dati spaziali
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.25\paperwidth, ht=2.5ex, dp=1.5ex, rightskip=2mm, right]{footline}
+      \footnotesize \insertframenumber{}/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }
+}
+
+% --- Frametitle: separatore sotto ---
+\setbeamertemplate{frametitle}{%
+  \vskip2pt
+  \insertframetitle
+  \vskip-4pt
+  \textcolor{accent}{\hrule height 1.5pt}
+  \vskip2pt
+}
+
+% ============================================================
+%  METADATI
+% ============================================================
+\title{Strutture Dati per la Gestione\\di Dati Spaziali}
+\subtitle{Kd-Tree \textbullet{} Range Tree \textbullet{} Quadtree \textbullet{} R-Tree}
+\author{Favretto Mattia \\ \small Matricola 2101833}
+\institute{%
+  Dipartimento di Ingegneria dell'Informazione\\
+  Corso di Laurea in Ingegneria Informatica\\[3pt]
+  \textit{Relatore: Prof. Pietracaprina Andrea}
+}
+\date{22 luglio 2026}
+
+% ============================================================
+\begin{document}
+
+% ---- SLIDE 1 · Titolo ----
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain, noframenumbering]
+  \titlepage
+\end{frame}
+}
+
+% ---- SLIDE 2 · Outline ----
+\begin{frame}{Agenda}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\section{Motivazione e Contesto}
+\section{Kd-Tree}
+\section{Range Tree}
+\section{Quadtree}
+\section{R-Tree e R*-Tree}
+\section{Confronti e Conclusioni}
+
+% ---- SLIDE 3 · Motivazione ----
+\begin{frame}{Motivazione e Contesto}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{block}{Il problema}
+        I database moderni devono gestire dati spaziali
+        (\emph{mappe, GIS, computer graphics, bioinformatica})
+        con operazioni efficienti.
+      \end{block}
+      \vspace{6pt}
+      \begin{exampleblock}{Orthogonal Range Query}
+        Dato un insieme $P$ di punti in $\mathbb{R}^d$, trovare
+        tutti i punti contenuti in un ipercubo con lati paralleli
+        agli assi:
+        \[
+          [x_1 : x_1'] \times [x_2 : x_2'] \times \cdots \times [x_d : x_d']
+        \]
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Strutture trattate}
+        \begin{enumerate}
+          \item \textbf{Kd-Tree}
+          \item \textbf{Range Tree}
+          \item \textbf{Quadtree}
+          \item \textbf{R-Tree / R*-Tree}
+        \end{enumerate}
+      \end{block}
+      \vspace{6pt}
+      \begin{alertblock}{Nota}
+        Tutte le strutture (tranne R-Tree) sono trattate
+        nella loro versione \emph{statica}, come in De Berg
+        \emph{et al.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 4 · Kd-Tree ----
+\begin{frame}{Kd-Tree}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Idea chiave:} divisione alternata dello spazio con
+      iperpiani perpendicolari agli assi.
+
+      \vspace{6pt}
+      \begin{itemize}
+        \item Profondità pari $\Rightarrow$ split verticale (asse $x$)
+        \item Profondità dispari $\Rightarrow$ split orizzontale (asse $y$)
+        \item Split nel punto mediano $\Rightarrow$ albero bilanciato
+      \end{itemize}
+
+      \vspace{8pt}
+      \begin{block}{Complessità}
+        \centering
+        \small
+        \begin{tabular}{@{}lc@{}}
+          \toprule
+          Operazione & Complessità \\
+          \midrule
+          Spazio & $O(n)$ \\
+          Costruzione & $O(n\log n)$ \\
+          Range Query & $O(\sqrt{n}+k)$ \\
+          Nearest Neighbour & $O(\log n)$ medio \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{exampleblock}{Algoritmo di ricerca}
+        \small
+        Per ogni nodo $v$ visitato si controlla se la regione
+        associata a $v$ interseca il rettangolo di query $R$:
+        \begin{itemize}
+          \item Se \textbf{contenuta} $\Rightarrow$ riporta tutto
+                il sottoalbero
+          \item Se \textbf{intersecata} $\Rightarrow$ esplora
+                ricorsivamente i figli
+          \item Se \textbf{disgiunta} $\Rightarrow$ scarta il
+                sottoalbero
+        \end{itemize}
+      \end{exampleblock}
+      \vspace{4pt}
+      \begin{alertblock}{Punto di forza}
+        Ottimale per \emph{nearest neighbour search} a bassa
+        dimensionalità.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 5 · Range Tree ----
+\begin{frame}{Range Tree}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \textbf{Struttura a due livelli:}
+      \begin{itemize}
+        \item Albero principale $J$ sulle coordinate $x$
+        \item Per ogni nodo $v$: albero associato $J_{\mathrm{assoc}}(v)$
+              sulle coordinate $y$ del sottoinsieme canonico $P(v)$
+      \end{itemize}
+
+      \vspace{6pt}
+      \begin{block}{Complessità}
+        \centering
+        \small
+        \begin{tabular}{@{}lc@{}}
+          \toprule
+          Operazione & Complessità \\
+          \midrule
+          Spazio & $O(n\log n)$ \\
+          Costruzione & $O(n\log n)$ \\
+          Range Query & $O(\log^2 n + k)$ \\
+          \midrule
+          \multicolumn{2}{c}{\textit{Con Fractional Cascading}} \\
+          Range Query & $O(\log n + k)$ \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Fractional Cascading}
+        Tecnica che elimina un fattore $\log n$ dalla query
+        collegando gli alberi associati tramite puntatori,
+        permettendo di non ripartire la ricerca da zero
+        ad ogni livello.
+      \end{exampleblock}
+      \vspace{4pt}
+      \begin{alertblock}{Risultato ottimale}
+        Chazelle dimostrò che, nella sua versione ottimizzata,
+        il Range Tree è la struttura \emph{asintoticamente migliore}
+        per le range query bidimensionali.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 6 · Quadtree ----
+\begin{frame}{Quadtree}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \textbf{Idea:} ogni nodo ha quattro figli corrispondenti ai
+      quadranti NE, NW, SE, SW.
+
+      \vspace{6pt}
+      \begin{itemize}
+        \item Divisione \emph{geometrica} -- non dipende dalla
+              distribuzione dei punti
+        \item La profondità $d$ è legata alla distanza minima
+              tra punti: $d = O\!\left(\log\frac{s}{c}\right)$
+      \end{itemize}
+
+      \vspace{6pt}
+      \begin{block}{Complessità}
+        \centering
+        \small
+        \begin{tabular}{@{}lc@{}}
+          \toprule
+          Operazione & Complessità \\
+          \midrule
+          Spazio & $O(n)$ \\
+          Costruzione & $O\!\left((d+1)\,n\right)$ \\
+          Range Query & $O\!\left(n^{1-1/d}\right)$ \\
+          Neighbour Finding & $O(d+1)$ \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Punto di forza}
+        La divisione basata su quadrati permette di
+        modificare i valori interni in tempo costante,
+        purché non cambino i punti più esterni che
+        determinano la dimensione del quadrato radice.
+      \end{exampleblock}
+      \vspace{4pt}
+      \begin{alertblock}{Punto debole}
+        Con dati non uniformi la profondità può crescere
+        molto, generando numerosi nodi vuoti e degradando
+        sia lo spazio che le prestazioni.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 7 · R-Tree ----
+\begin{frame}{R-Tree}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \textbf{Obiettivo:} gestire oggetti spaziali con dimensioni
+      non nulle (rettangoli, poligoni, \ldots).
+
+      \vspace{4pt}
+      \begin{itemize}
+        \item Ogni nodo contiene \emph{entries} $(I, \text{ptr})$
+              dove $I$ è il \emph{Minimum Bounding Rectangle (MBR)}
+        \item Parametri: $m \le M/2$ (min/max entries per nodo)
+        \item Altezza $\le \lceil\log_m N\rceil - 1$
+        \item Progettato per operare su \textbf{disco}
+      \end{itemize}
+
+      \vspace{4pt}
+      \begin{block}{Operazioni dinamiche}
+        \begin{itemize}
+          \item \textbf{Ricerca} -- visita tutti i figli il cui MBR
+                interseca la query
+          \item \textbf{Inserimento} -- sceglie il figlio con minima
+                espansione di MBR
+          \item \textbf{Rimozione} -- reinserisce le entries rimaste
+                a seguito di underflow
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Split dei nodi}
+        Tre algoritmi per suddividere $M+1$ entries:
+        \begin{enumerate}
+          \item \textbf{Esponenziale} -- ottimale, costo $O(2^M)$
+          \item \textbf{Quadratico} -- buon compromesso, $O(M^2)$
+          \item \textbf{Lineare} -- rapido, qualità inferiore $O(M)$
+        \end{enumerate}
+      \end{exampleblock}
+      \vspace{4pt}
+      \begin{alertblock}{Vantaggio chiave}
+        Struttura \emph{nativa dinamica}: inserimenti e
+        cancellazioni senza ricostruzione globale.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 8 · R*-Tree ----
+\begin{frame}{R*-Tree: il successore ottimizzato}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Novità rispetto all'R-Tree}
+        \begin{itemize}
+          \item \textbf{Scelta del figlio migliore} durante
+                l'inserimento minimizzando area \emph{e} overlap
+          \item \textbf{Forced Reinsert}: al primo overflow di un
+                nodo, il 30\,\% delle entries viene reimmesso
+                nell'albero prima di effettuare lo split
+          \item \textbf{Split ottimizzato}: minimizza area,
+                overlap e margine tra i due gruppi
+        \end{itemize}
+      \end{block}
+
+      \vspace{6pt}
+      Beckmann dimostrò la \emph{superiorità} dell'R*-Tree
+      su R-Tree in ogni metrica considerata: area MBR,
+      overlap, margine e utilizzo dei nodi.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{exampleblock}{Quando preferire R*-Tree}
+        \begin{itemize}
+          \item Oggetti con estensione spaziale non nulla
+          \item Necessità di operazioni dinamiche efficienti
+          \item Dati su disco (alta efficienza I/O)
+          \item Applicazioni GIS, database spaziali, robotica
+        \end{itemize}
+      \end{exampleblock}
+      \vspace{4pt}
+      \begin{alertblock}{Consiglio pratico}
+        Preferire sempre R*-Tree all'R-Tree: il costo
+        aggiuntivo di costruzione è giustificato dal
+        miglioramento delle query.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 9 · Confronti ----
+\begin{frame}{Confronto Riassuntivo}
+  \begin{center}
+  \small
+  \begin{tabular}{@{} l c c c c @{}}
+    \toprule
+    \textbf{Struttura}
+      & \textbf{Spazio}
+      & \textbf{Costruzione}
+      & \textbf{Range Query}
+      & \textbf{Punto di forza} \\
+    \midrule
+    Kd-Tree
+      & $O(n)$
+      & $O(n\log n)$
+      & $O(\sqrt{n}+k)$
+      & Nearest neighbour \\
+    Range Tree
+      & $O(n\log n)$
+      & $O(n\log n)$
+      & $O(\log n + k)^*$
+      & Ottimale per range query \\
+    Quadtree
+      & $O(n)$
+      & $O((d+1)n)$
+      & $O(n^{1-1/d})$
+      & Aggiornamenti locali \\
+    R-Tree
+      & $O(n)$
+      & $O(n\log n)$
+      & Sub-ottimale
+      & Dati non puntiformi \\
+    R*-Tree
+      & $O(n)$
+      & $O(n\log n)$
+      & Migliore pratico
+      & Dinamico + su disco \\
+    \bottomrule
+    \multicolumn{5}{l}{\footnotesize $^*$Con Fractional Cascading}
+  \end{tabular}
+  \end{center}
+
+  \vspace{6pt}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Scegliere in base al caso d'uso}
+        \begin{itemize}
+          \item \textbf{Punti, query esatte} $\to$ Range Tree
+          \item \textbf{Nearest neighbour} $\to$ Kd-Tree
+          \item \textbf{Dati spaziali, dinamici} $\to$ R*-Tree
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Dimensionalità}
+        Tutte le strutture subiscono la \emph{curse of
+        dimensionality}: le prestazioni degradano
+        significativamente per $d > 10$--$15$.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- SLIDE 10 · Conclusioni ----
+\begin{frame}{Conclusioni}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Obiettivi raggiunti}
+        \begin{itemize}
+          \item Analisi teorica e algoritmica di quattro
+                strutture per dati spaziali
+          \item Confronto delle complessità spaziali e
+                temporali
+          \item Individuazione degli scenari applicativi
+                ottimali per ciascuna struttura
+        \end{itemize}
+      \end{block}
+
+      \vspace{6pt}
+      \begin{exampleblock}{Riferimenti principali}
+        \begin{itemize}
+          \item De Berg \emph{et al.} -- \emph{Computational
+                Geometry} (Kd, Range, Quad)
+          \item Guttman (1984) -- R-Tree originale
+          \item Beckmann (1990) -- R*-Tree
+          \item Chazelle -- Ottimalità del Range Tree
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{alertblock}{Messaggio chiave}
+        \centering
+        \large
+        Non esiste la struttura \emph{universalmente migliore}:
+        la scelta dipende dalla distribuzione dei dati,
+        dalla dimensionalità e dal tipo di query.
+      \end{alertblock}
+
+      \vspace{12pt}
+      \begin{center}
+        \textcolor{primary}{\Large\bfseries Grazie per l'attenzione!}\\[8pt]
+        \textcolor{muted}{\small Domande?}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
