@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.9)  7 JUL 2026 18:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.9)  9 JUL 2026 09:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -990,7 +990,7 @@ Package pdftex.def Info: img/4_2.png  used on input line 31.
 File: img/4_3.png Graphic file (type png)
 <use img/4_3.png>
 Package pdftex.def Info: img/4_3.png  used on input line 41.
-(pdftex.def)             Requested size: 182.09685pt x 113.80775pt.
+(pdftex.def)             Requested size: 159.33757pt x 113.80775pt.
  [21 <./img/4_2.png> <./img/4_3.png>]
 <img/4_4.png, id=597, 749.80125pt x 296.307pt>
 File: img/4_4.png Graphic file (type png)
@@ -1002,7 +1002,7 @@ Package pdftex.def Info: img/4_4.png  used on input line 62.
 File: img/4_5.png Graphic file (type png)
 <use img/4_5.png>
 Package pdftex.def Info: img/4_5.png  used on input line 78.
-(pdftex.def)             Requested size: 204.86098pt x 136.57951pt.
+(pdftex.def)             Requested size: 159.33688pt x 136.57951pt.
  [24 <./img/4_5.png>]
 <img/4_6.png, id=621, 474.573pt x 308.352pt>
 File: img/4_6.png Graphic file (type png)
@@ -1014,7 +1014,7 @@ Package pdftex.def Info: img/4_6.png  used on input line 118.
 File: img/4_7.png Graphic file (type png)
 <use img/4_7.png>
 Package pdftex.def Info: img/4_7.png  used on input line 148.
-(pdftex.def)             Requested size: 227.62692pt x 113.80779pt.
+(pdftex.def)             Requested size: 159.3434pt x 113.80779pt.
  [26 <./img/4_6.png>]) [27 <./img/4_7.png>]
 \openout2 = `capitoli/5_r_tree.aux'.
 
@@ -1067,14 +1067,28 @@ n input line 68.
 ]
 \openout2 = `ringraziamenti.aux'.
 
- (./ringraziamenti.tex) [38
+ (./ringraziamenti.tex
+Underfull \hbox (badness 10000) in paragraph at lines 4--14
+
+ []
 
 
-] (out/main.aux
-(out/capitoli/1_introduzione.aux) (out/capitoli/2_kd_tree.aux)
-(out/capitoli/3_range_tree.aux) (out/capitoli/4_quadtree.aux)
-(out/capitoli/5_r_tree.aux) (out/capitoli/6_confronti.aux)
-(out/ringraziamenti.aux))
+Underfull \hbox (badness 10000) in paragraph at lines 4--14
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4--14
+
+ []
+
+) [38
+
+
+] (out/main.aux (out/capitoli/1_introduzione.aux)
+(out/capitoli/2_kd_tree.aux) (out/capitoli/3_range_tree.aux)
+(out/capitoli/4_quadtree.aux) (out/capitoli/5_r_tree.aux)
+(out/capitoli/6_confronti.aux) (out/ringraziamenti.aux))
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1138,7 +1152,7 @@ msfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 sy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
 >
-Output written on out/main.pdf (42 pages, 1083194 bytes).
+Output written on out/main.pdf (42 pages, 1083187 bytes).
 PDF statistics:
  1326 PDF objects out of 1440 (max. 8388607)
  284 named destinations out of 1000 (max. 500000)
